@@ -27,7 +27,7 @@ permissions:
 
 env:
   WPENV_KIT_REPO: wpswings/wp-dev-env
-  WPENV_KIT_REF: v2.3.1
+  WPENV_KIT_REF: v2.3.2
   NO_COLOR: '1'
 
 jobs:
