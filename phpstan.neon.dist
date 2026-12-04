@@ -1,0 +1,11 @@
+# Rules live in the central config (wp-dev-env/quality/phpstan/wpswings.neon).
+# Existing findings are in phpstan-baseline.neon; raise the level as the baseline shrinks.
+includes:
+    - /opt/wpenv-tools/phpstan/wpswings.neon
+    - phpstan-baseline.neon
+
+parameters:
+    level: 5
+    phpVersion: 70400
+    paths:
+        - .

@@ -1,0 +1,10 @@
+[
+  [
+    "includes/class-wps-wpr-ai-assistant.php",
+    "wp_function_not_compatible_with_requires_wp"
+  ],
+  [
+    "phpstan.neon.dist",
+    "application_detected"
+  ]
+]

@@ -1,0 +1,2215 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Binary operation "\+" between int and string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Binary operation "\-" between string and non\-falsy\-string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to function is_null\(\) with mixed will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 3
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Cannot access property \$user_name on WP_User\|false\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Comparison operation "\<" between int\<0, max\> and array results in an error\.$#'
+			identifier: smaller.invalid
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 10
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Found usage of constant DOING_AJAX\. Use wp_doing_ajax\(\) instead\.$#'
+			identifier: phpstanWP.wpConstant.fetch
+			count: 2
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Admin\:\:wps_file_get_contents_chunked\(\) should return bool but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Admin\:\:wps_par_get_count\(\) should return bool but returns int\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Admin\:\:wps_par_get_count_users\(\) should return bool but returns int\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_add_membership_rule\(\) should return bool but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_add_membership_rule\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_add_points_on_old_orders\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_org_remove_action\(\) should return bool but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_org_remove_action\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_org_user_count\(\) should return string but returns int\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_rewards_payment_method_points\(\) should return bool but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_rewards_payment_method_points\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_save_points_for_guest_user\(\) should return bool but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_save_points_for_guest_user\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''decimal_point'' on array\{decimal_point\: string, thousands_sep\: string, int_curr_symbol\: string, currency_symbol\: string, mon_decimal_point\: string, mon_thousands_sep\: string, positive_sign\: string, negative_sign\: string, \.\.\.\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''member_status'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''members_plan_assign'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''post_id'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Offset ''user_id'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[array\] \$wps_wpr_general_settings for setting\.\)\: Unexpected token "\]", expected ''\('' at offset 65 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$new_status is the new status\.\)\: Unexpected token "\[", expected type at offset 171 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$old_status is the previous status\.\)\: Unexpected token "\[", expected type at offset 117 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$order_id is the order id\.\)\: Unexpected token "\[", expected type at offset 72 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$payment_mode is the payment method\.\)\: Unexpected token "\[", expected type at offset 62 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$payment_mode is the payment status\.\)\: Unexpected token "\[", expected type at offset 52 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wpr_hpos_get_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wpr_hpos_get_meta_data expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wpr_hpos_update_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 5
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wpr_hpos_update_meta_data expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_get_email_description\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_get_subject\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$post of function get_the_title expects int\|WP_Post, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function get_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function update_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$price of function wc_price expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 38
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function get_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function update_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_messages_on_whatsapp expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_messages_on_whatsapp expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_messages_on_whatsapp expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_messages_on_whatsapp expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_sms_org expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_sms_org expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_sms_org expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_sms_org expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_get_user_reports_data\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$value of method Points_Rewards_For_WooCommerce_Admin\:\:check_is_not_empty\(\) expects array, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#2 \$key of method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_membership_role\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#2 \$rewards_points of method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_add_points_on_old_orders\(\) expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$chunk_size of method Points_Rewards_For_WooCommerce_Admin\:\:wps_file_get_contents_chunked\(\) expects array, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$value of method Points_Rewards_For_WooCommerce_Admin\:\:wps_wpr_membership_role\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#4 \$callback of method Points_Rewards_For_WooCommerce_Admin\:\:wps_file_get_contents_chunked\(\) expects string, Closure given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#5 \$media of function wp_enqueue_style expects string, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Unary operation "\+" on string results in an error\.$#'
+			identifier: unaryOp.invalid
+			count: 2
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 10
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$_POST in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$total_points in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$wps_user_points in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$wps_wpr_reason might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-points-rewards-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/class-wps-wpr-setup-wizard.php
+
+		-
+			message: '#^Parameter \#1 \$parent_slug of function add_submenu_page expects string, null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-wps-wpr-setup-wizard.php
+
+		-
+			message: '#^Property WPS_WPR_Setup_Wizard\:\:\$plugin_name is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: admin/class-wps-wpr-setup-wizard.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/points-rewards-for-woocommerce-admin-display.php
+
+		-
+			message: '#^Constant REWARDEEM_WOOCOMMERCE_POINTS_REWARDS_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/points-rewards-for-woocommerce-admin-display.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 16
+			path: admin/partials/points-rewards-for-woocommerce-admin-display.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/partials/points-rewards-for-woocommerce-admin-display.php
+
+		-
+			message: '#^Access to an undefined property WooCommerce\:\:\$payment_gateways\.$#'
+			identifier: property.notFound
+			count: 2
+			path: admin/partials/settings/class-points-rewards-for-woocommerce-settings.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Settings\:\:wps_wpr_list_payment_method\(\) has invalid return type pages\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/partials/settings/class-points-rewards-for-woocommerce-settings.php
+
+		-
+			message: '#^Variable \$wps_get_textarea_id in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: admin/partials/settings/class-points-rewards-for-woocommerce-settings.php
+
+		-
+			message: '#^Method Membership_Log_List_Table\:\:wps_wpr_usort_reorder\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: admin/partials/templates/class-membership-log-list-table.php
+
+		-
+			message: '#^Method Membership_Log_List_Table\:\:wps_wpr_usort_reorder\(\) should return array but returns int\.$#'
+			identifier: return.type
+			count: 3
+			path: admin/partials/templates/class-membership-log-list-table.php
+
+		-
+			message: '#^Method Membership_Log_List_Table\:\:wps_wpr_usort_reorder\(\) should return array but returns int\<\-1, 1\>\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/partials/templates/class-membership-log-list-table.php
+
+		-
+			message: '#^Parameter \#1 \$args of method WP_List_Table\:\:set_pagination_args\(\) expects array\{total_items\?\: int, total_pages\?\: int, per_page\?\: int\}, array\{total_items\: int\<0, max\>, per_page\: 10, total_pages\: float\<0\.0, max\>\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/class-membership-log-list-table.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function usort expects callable\(mixed, mixed\)\: int, array\{\$this\(Membership_Log_List_Table\), ''wps_wpr_usort…''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/class-membership-log-list-table.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Cannot access property \$user_name on WP_User\|false\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Constant WPS_RWPR_HOME_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Method Points_Log_List_Table\:\:column_cb\(\) should return array but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Method Points_Log_List_Table\:\:wps_wpr_usort_reorder\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Method Points_Log_List_Table\:\:wps_wpr_usort_reorder\(\) should return array but returns int\.$#'
+			identifier: return.type
+			count: 3
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Method Points_Log_List_Table\:\:wps_wpr_usort_reorder\(\) should return array but returns int\<\-1, 1\>\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Parameter \#1 \$data of method Points_Log_List_Table\:\:wps_wpr_sort_user_table\(\) expects object, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function get_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 6
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function update_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function usort expects callable\(mixed, mixed\)\: int, array\{\$this\(Points_Log_List_Table\), ''wps_wpr_usort…''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, int given\.$#'
+			identifier: argument.type
+			count: 5
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Result of method Points_Log_List_Table\:\:wps_wpr_ban_use\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Variable \$args might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Variable \$point_log in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Variable \$user_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Variable \$wps_split might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/partials/templates/class-points-log-list-table.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{wps_wpr_global_product_enable\: 1, wps_wpr_pro_points_to_all\: mixed, wps_wpr_show_assign_points_on_shop_page\: 0\|''1''\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/templates/wps-assign-pro-points.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-assign-pro-points.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wpr_hpos_get_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/templates/wps-assign-pro-points.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wpr_hpos_get_meta_data expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: admin/partials/templates/wps-assign-pro-points.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wpr_hpos_update_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/partials/templates/wps-assign-pro-points.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wpr_hpos_update_meta_data expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/partials/templates/wps-assign-pro-points.php
+
+		-
+			message: '#^Variable \$wps_wpr_assing_product_points in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/partials/templates/wps-assign-pro-points.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/templates/wps-coupon-settings.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-coupon-settings.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''wps_wpr_coupons_tab'' and ''wps_wpr_coupons_tab'' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: admin/partials/templates/wps-coupon-settings.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{wps_wpr_general_setting_enable\: 1\|'''', wps_wpr_general_signup\: 1\|'''', wps_wpr_general_signup_value\: mixed, wps_wpr_general_refer_enable\: 1\|'''', wps_wpr_general_refer_value\: mixed, wps_wpr_general_social_media_enable\: 1\|'''', wps_wpr_facebook\: 1\|'''', wps_wpr_twitter\: 1\|'''', \.\.\.\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/templates/wps-generral-settings2.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-generral-settings2.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''wps_wpr_general…'' and ''wps_wpr_general…'' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: admin/partials/templates/wps-generral-settings2.php
+
+		-
+			message: '#^Parameter \#1 \$str of function sanitize_text_field expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/partials/templates/wps-generral-settings2.php
+
+		-
+			message: '#^Variable \$general_settings_array in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/partials/templates/wps-generral-settings2.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{wps_wpr_membership_setting_enable\: 0\|1, membership_roles\: array\<array\{Points\: mixed, Prod_Categ\: mixed, Product\: mixed, Discount\: mixed, Exp_Number\: mixed, Exp_Days\: mixed, enable_mem_reward_points\: mixed, assign_mem_points_type\: mixed, \.\.\.\}\>, exclude_sale_product\: 0\|1, wps_wpr_enable_automate_membership\: 0\|1, wps_wpr_show_next_membership_level\: 0\|1, wps_wpr_mem_level_notice\: mixed\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/templates/wps-membership-settings.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/partials/templates/wps-membership-settings.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''wps_wpr_membership…'' and ''wps_wpr_membership…'' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: admin/partials/templates/wps-membership-settings.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{wps_wpr_thankyouorder_enable\: 0\|1, wps_wpr_thankyouorder_minimum\: mixed, wps_wpr_thankyouorder_maximum\: mixed, wps_wpr_thankyouorder_current_type\: mixed\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/templates/wps-order-total.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-order-total.php
+
+		-
+			message: '#^Variable \$wps_wpr_order_total_points in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/partials/templates/wps-order-total.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{wps_wpr_other_shortcode_text\: mixed, wps_wpr_shortcode_text_membership\: mixed, wps_wpr_notification_color\: mixed, wps_wpr_cart_page_apply_point_section\: 0\|1, wps_wpr_checkout_page_apply_point_section\: 0\|1, wps_wpr_restrict_rewards_points\: 0\|1, wps_wpr_show_message_on_cart_page\: 0\|1, wps_wpr_enable_payment_rewards_settings\: 0\|1, \.\.\.\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/templates/wps-other-setting.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-other-setting.php
+
+		-
+			message: '#^Variable \$other_settings in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/partials/templates/wps-other-setting.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-points-notification-settings.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''wps_wpr_notificatin…'' and ''wps_wpr_notificatin…'' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: admin/partials/templates/wps-points-notification-settings.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wpr-abandoned-cart-settings.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wpr-ai-assistant-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/wps-wpr-ai-assistant-settings.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wpr-campaign-settings.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 42
+			path: admin/partials/templates/wps-wpr-campaign-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/wps-wpr-campaign-settings.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: admin/partials/templates/wps-wpr-free-vs-pro.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{wps_wpr_enable_gamification_settings\: mixed, wps_wpr_select_icon_position\: mixed, wps_wpr_select_win_wheel_page\: mixed, wps_wpr_select_spin_stop\: mixed, wps_wpr_days_after_user_play_again\: mixed, wps_wpr_enter_segment_name\: mixed, wps_wpr_enter_segment_points\: mixed, wps_wpr_enter_sgemnet_font_size\: mixed, \.\.\.\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: admin/partials/templates/wps-wpr-gamifications-settings.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wpr-gamifications-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/wps-wpr-gamifications-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/templates/wps-wpr-gamifications-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: admin/partials/templates/wps-wpr-gamifications-settings.php
+
+		-
+			message: '#^Variable \$wps_wpr_user_gamification_settings in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/partials/templates/wps-wpr-gamifications-settings.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wpr-sms-integration-settings.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wpr-sms-integration-settings.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{wps_wpr_enable_user_badges_settings\: mixed, wps_wpr_enable_to_show_bades\: mixed, wps_wpr_choose_badges_position\: mixed, wps_wpr_show_accumulated_points\: mixed, wps_wpr_enter_badges_name\: mixed, wps_wpr_badges_threshold_points\: mixed, wps_wpr_badges_rewards_points\: mixed, wps_wpr_image_attachment_id\: mixed\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: admin/partials/templates/wps-wpr-user-badges-settings.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wpr-user-badges-settings.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/partials/templates/wps-wpr-user-badges-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/templates/wps-wpr-user-badges-settings.php
+
+		-
+			message: '#^Variable \$wps_wpr_store_user_badges_settings in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/partials/templates/wps-wpr-user-badges-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/wps-wpr-setup-wizard.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/wps-wpr-setup-wizard.php
+
+		-
+			message: '#^Call to function is_a\(\) with WP_User and ''WP_User'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: emails/class-wps-wpr-emails-notification.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-wps-wpr-emails-notification.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[String\] \$email_content used for email content\.\)\: Unexpected token "\[", expected type at offset 87 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-wpr-emails-notification.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[String\] \$wps_reciever_email used for email\.\)\: Unexpected token "\[", expected type at offset 219 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-wpr-emails-notification.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[String\] \$wps_wpr_email_subject used for email subject\.\)\: Unexpected token "\[", expected type at offset 147 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-wpr-emails-notification.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[String\] \$wps_wpr_email_subject used for email subject\.\)\: Unexpected token "\[", expected type at offset 151 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-wpr-emails-notification.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[int\]    \$user_id Used for id\.\)\: Unexpected token "\[", expected type at offset 44 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-wpr-emails-notification.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[int\]    \$user_id for userid\.\)\: Unexpected token "\[", expected type at offset 48 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-wpr-emails-notification.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[int\] \$email_content\)\: Unexpected token "\[", expected type at offset 63 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-wpr-emails-notification.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[mixed\] \$wps_wpr_email_subject\)\: Unexpected token "\[", expected type at offset 96 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-wpr-emails-notification.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[string\] \$email_content used for email content \.\)\: Unexpected token "\[", expected type at offset 90 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-wpr-emails-notification.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\[int\]\)\: Unexpected token "\[", expected type at offset 47 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-wpr-emails-notification.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\[int\]\)\: Unexpected token "\[", expected type at offset 55 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-wpr-emails-notification.php
+
+		-
+			message: '#^Variable \$email_content might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-wpr-email-notification-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-wpr-email-notification-template.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-wpr-email-notification-template.php
+
+		-
+			message: '#^Variable \$email_content might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-wpr-email-notification-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-wpr-email-notification-template.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$countries \(WC_Countries\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 1
+			path: includes/class-points-rewards-for-woocommerce-talk-to-expert-form.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/class-points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Method Points_Rewards_For_Woocommerce\:\:get_loader\(\) has invalid return type Rewardeem_woocommerce_Points_Rewards_Loader\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Method Points_Rewards_For_Woocommerce\:\:get_loader\(\) should return Rewardeem_woocommerce_Points_Rewards_Loader but returns Points_Rewards_For_Woocommerce_Loader\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-points-rewards-for-woocommerce.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(true/false\)\: Unexpected token "/false", expected TOKEN_HORIZONTAL_WS at offset 55 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Property Points_Rewards_For_Woocommerce\:\:\$onboard \(string\) does not accept WPSwings_Onboarding_Helper\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/class-points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/class-wps-wpr-abandoned-cart-recovery.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_messages_on_whatsapp expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wps-wpr-abandoned-cart-recovery.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_sms_org expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wps-wpr-abandoned-cart-recovery.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, array\<int, int\|string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wps-wpr-abandoned-cart-recovery.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wps-wpr-abandoned-cart-recovery.php
+
+		-
+			message: '#^Parameter \#2 \$value of method WC_Data\:\:update_meta_data\(\) expects array\|string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wps-wpr-abandoned-cart-recovery.php
+
+		-
+			message: '#^Parameter \#2 \$value of method WC_Data\:\:update_meta_data\(\) expects array\|string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wps-wpr-abandoned-cart-recovery.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$cart \(WC_Cart\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 1
+			path: includes/class-wps-wpr-abandoned-cart-recovery.php
+
+		-
+			message: '#^Constant REWARDEEM_WOOCOMMERCE_POINTS_REWARDS_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/class-wps-wpr-ai-assistant.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/class-wps-wpr-ai-assistant.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wpr_hpos_get_meta_data expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: includes/class-wps-wpr-order-points-lifecycle.php
+
+		-
+			message: '#^Parameter \#2 \$value of method WC_Data\:\:add_meta_data\(\) expects array\|string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wps-wpr-order-points-lifecycle.php
+
+		-
+			message: '#^Parameter \#2 \$value of method WC_Data\:\:update_meta_data\(\) expects array\|string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wps-wpr-order-points-lifecycle.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<array\{name\: array\|string, value\: mixed\}\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Cannot unset offset ''show\-counter'' on non\-empty\-list\<array\{name\: array\<string\>\|string, value\: mixed\}\>\.$#'
+			identifier: unset.offset
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Constant REWARDEEM_WOOCOMMERCE_POINTS_REWARDS_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$result \(true\) of method WPSwings_Onboarding_Helper\:\:wps_wpr_add_wps_additional_validation\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$submission \(false\) of method WPSwings_Onboarding_Helper\:\:wps_wpr_handle_form_submission_for_hubspot\(\) is incompatible with type array\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Method WPSwings_Onboarding_Helper\:\:wps_wpr_get_instance\(\) has invalid return type HubWooConnectionMananager\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Method WPSwings_Onboarding_Helper\:\:wps_wpr_get_instance\(\) should return HubWooConnectionMananager but returns string\|WPSwings_Onboarding_Helper\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Offset ''name'' on array\{name\: array\|string, value\: mixed\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[mixed\] \$endpoint for endpoints\.\)\: Unexpected token "\[", expected type at offset 41 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[mixed\] \$headers for headers\.\)\: Unexpected token "\[", expected type at offset 134 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[mixed\] \$post_params for post params\.\)\: Unexpected token "\[", expected type at offset 85 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\[int\]\)\: Unexpected token "\[", expected type at offset 40 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\[int\]\)\: Unexpected token "\[", expected type at offset 41 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\[int\]\)\: Unexpected token "\[", expected type at offset 42 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Static property WPSwings_Onboarding_Helper\:\:\$wps_wpr_instance \(string\) does not accept WPSwings_Onboarding_Helper\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Variable \$action_type in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Variable \$current_user_email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Variable \$multiple in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: includes/class-wpswings-onboarding-helper.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/extra-templates/wpswings-deactivation-template-display.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: includes/extra-templates/wpswings-deactivation-template-display.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/extra-templates/wpswings-onboarding-template-display.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: includes/extra-templates/wpswings-onboarding-template-display.php
+
+		-
+			message: '#^Cannot access property \$user_name on WP_User\|false\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of static method Automattic\\WooCommerce\\Utilities\\OrderUtil\:\:get_order_type\(\) expects int\|WC_Order\|WP_Post, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function delete_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function get_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function update_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function get_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 6
+			path: points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function register_activation_hook expects callable\(bool\)\: void, ''wps_wpr_flush…'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function register_deactivation_hook expects callable\(bool\)\: void, ''wps_wpr_flush…'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: points-rewards-for-woocommerce.php
+
+		-
+			message: '#^Access to an undefined property WP_Theme\:\:\$Name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Binary operation "\*" between string and 0\|float results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Binary operation "\-" between int and string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Binary operation "\-" between non\-falsy\-string and \(float\|int\) results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 11
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Call to an undefined method WC_Session\:\:has_session\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 8
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Call to function is_null\(\) with mixed will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 5
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Cannot call method get_id\(\) on object\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Constant COOKIEPATH not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 23
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Function dokan_pro not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Loose comparison using \!\= between null and non\-falsy\-string will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_assign_membership_rewards_points\(\) should return bool but empty return statement found\.$#'
+			identifier: return.empty
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_assign_membership_rewards_points\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_assign_points_to_guest_user\(\) should return bool but empty return statement found\.$#'
+			identifier: return.empty
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_assign_points_to_guest_user\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_conversion_price_callback\(\) should return string but returns \(float\|false\)\.$#'
+			identifier: return.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_conversion_price_callback\(\) should return string but returns float\.$#'
+			identifier: return.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_convert_diffrent_currency_base_price_callback\(\) should return string but returns \(float\|false\)\.$#'
+			identifier: return.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_convert_diffrent_currency_base_price_callback\(\) should return string but returns float\.$#'
+			identifier: return.type
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_create_cart_apply_point_shotcode\(\) should return object but empty return statement found\.$#'
+			identifier: return.empty
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_create_cart_apply_point_shotcode\(\) should return object but returns string\|false\.$#'
+			identifier: return.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_create_checkout_page_shortcode\(\) should return object but empty return statement found\.$#'
+			identifier: return.empty
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_create_checkout_page_shortcode\(\) should return object but returns string\|false\.$#'
+			identifier: return.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_create_points_log_shortocde\(\) should return object but returns string\|false\.$#'
+			identifier: return.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_get_user_rank_by_points\(\) should return string but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_redirect_user_to_current_campaign_page\(\) should return string but returns int\.$#'
+			identifier: return.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_validate_virtual_coupon_for_points\(\) should return string but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_validate_virtual_coupon_for_points\(\) should return string but returns array\<string, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''wps_wpr_content'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''wps_wpr_subject'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[int\] \$user_id userid\.\)\: Unexpected token "\[", expected type at offset 62 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[mixed\] \$cart_contents due to cart contents\.\)\: Unexpected token "\[", expected type at offset 88 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$payment_mode payment method for par\.\)\: Unexpected token "\[", expected type at offset 44 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$cart_contents\.\)\: Unexpected token "\$cart_contents", expected type at offset 145 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wpr_hpos_delete_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wpr_hpos_get_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 20
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wpr_hpos_get_meta_data expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wpr_hpos_update_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 11
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$number of function round expects float, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_assign_membership_rewards_points\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$price of function wc_price expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, \(float\|int\<0, max\>\) given\.$#'
+			identifier: argument.type
+			count: 4
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, float\|int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 8
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function get_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 6
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function update_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_messages_on_whatsapp expects string, int given\.$#'
+			identifier: argument.type
+			count: 9
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_messages_on_whatsapp expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 5
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_messages_on_whatsapp expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 4
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_sms_org expects string, int given\.$#'
+			identifier: argument.type
+			count: 9
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_sms_org expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 5
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_sms_org expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 4
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_create_user_badges_log\(\) expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$wps_claim_points of method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_create_game_points_logs\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function add_shortcode expects callable\(array\<string\>, string\|null, string\)\: string, array\{\$this\(Points_Rewards_For_WooCommerce_Public\), ''wps_wpr_create_cart…''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function add_shortcode expects callable\(array\<string\>, string\|null, string\)\: string, array\{\$this\(Points_Rewards_For_WooCommerce_Public\), ''wps_wpr_create…''\} given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, \(float\|false\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, \(float\|int\) given\.$#'
+			identifier: argument.type
+			count: 4
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, array\<int, float\|int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$user_id of method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_create_game_points_logs\(\) expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$bool of function wps_wpr_hpos_get_meta_data expects bool, int given\.$#'
+			identifier: argument.type
+			count: 7
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$bool of function wps_wpr_hpos_get_meta_data expects bool, string given\.$#'
+			identifier: argument.type
+			count: 5
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$meta_value of function wps_wpr_hpos_update_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 4
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$shortcode of method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_send_notification_mail_product\(\) expects string, array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$updated_points of method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_create_user_badges_log\(\) expects string, \(float\|int\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$wps_updated_points of method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_create_game_points_logs\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#4 \$autoload of function add_option expects bool\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#4 \$wps_wpr_subject_content of method Points_Rewards_For_WooCommerce_Public\:\:wps_wpr_send_notification_mail_product\(\) expects string, array\<string, string\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$cart \(WC_Cart\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$cart \(WC_Cart\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 11
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$session \(WC_Session\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 3
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Result of && is always true\.$#'
+			identifier: booleanAnd.alwaysTrue
+			count: 4
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between '''' and non\-falsy\-string will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Undefined variable\: \$send_email_enable$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 5
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$_POST in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$check_enable might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$get_product_points might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$is_selected might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$item_points in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$key might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$order might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$public_obj might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$refund_amount might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$send_email_enable in isset\(\) is never defined\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$today_date might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$user_email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$user_id in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 3
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$user_id in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 3
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$user_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 14
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$val might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$variable_price might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$wps_wpr_ref_link_expiry in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$wps_wpr_ref_link_expiry in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$wps_wpr_ref_noof_order in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 2
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$wps_wpr_restrict_rewards_points in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$wps_wpr_show_message_on_cart_page in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-points-rewards-for-woocommerce-public.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: public/partials/wps-wpr-points-campaign-template.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/partials/wps-wpr-points-campaign-template.php
+
+		-
+			message: '#^Function wps_wpr_extract_youtube_video_id\(\) should return bool but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: public/partials/wps-wpr-points-campaign-template.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-wpr-points-campaign-template.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 8
+			path: public/partials/wps-wpr-points-campaign-template.php
+
+		-
+			message: '#^Variable \$user_ID might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wps-wpr-points-log-template.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: public/partials/wps-wpr-points-template.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_messages_on_whatsapp expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-wpr-points-template.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_sms_org expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-wpr-points-template.php
+
+		-
+			message: '#^Parameter \#2 \$gmt of function current_time expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-wpr-points-template.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, float\|int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-wpr-points-template.php
+
+		-
+			message: '#^Variable \$price might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wps-wpr-points-template.php
+
+		-
+			message: '#^Variable \$product_name might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wps-wpr-points-template.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: public/partials/wps-wpr-points-template.php
+
+		-
+			message: '#^Variable \$wps_wpr_membership_roles might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wps-wpr-points-template.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: public/partials/wps-wpr-template-four-points-tab.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, float given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wps-wpr-template-four-points-tab.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 8
+			path: public/partials/wps-wpr-template-four-points-tab.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wps-wpr-template-four-points-tab.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<min, 100\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-wpr-template-four-points-tab.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_messages_on_whatsapp expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-wpr-template-four-points-tab.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_sms_org expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-wpr-template-four-points-tab.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, float\|int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-wpr-template-four-points-tab.php
+
+		-
+			message: '#^Variable \$price might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wps-wpr-template-four-points-tab.php
+
+		-
+			message: '#^Variable \$product_name might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wps-wpr-template-four-points-tab.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 16
+			path: public/partials/wps-wpr-template-four-points-tab.php
+
+		-
+			message: '#^Constant WPS_RWPR_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: public/partials/wps-wpr-template-three-points-tab.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_messages_on_whatsapp expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-wpr-template-three-points-tab.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wpr_send_sms_org expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-wpr-template-three-points-tab.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, float\|int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wps-wpr-template-three-points-tab.php
+
+		-
+			message: '#^Variable \$price might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wps-wpr-template-three-points-tab.php
+
+		-
+			message: '#^Variable \$product_name might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wps-wpr-template-three-points-tab.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 15
+			path: public/partials/wps-wpr-template-three-points-tab.php
+
+		-
+			message: '#^Variable \$wps_wpr_membership_roles might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wps-wpr-template-three-points-tab.php

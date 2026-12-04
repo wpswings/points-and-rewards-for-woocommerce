@@ -1,0 +1,11 @@
+#!/bin/sh
+# Cheap local guard (well under a minute): standards, PHP compatibility, static analysis and
+# JS lint on the files you changed. CI still runs everything. Bypass only in an emergency
+# with `git push --no-verify`.
+kit="$(git config --get wpenv.kit || true)"
+kit="${WPENV_KIT:-$kit}"
+if [ -z "$kit" ] || [ ! -x "$kit/wpenv" ]; then
+	echo "pre-push: wpenv not found (set it once: git config wpenv.kit /path/to/wp-dev-env); skipping checks" >&2
+	exit 0
+fi
+exec "$kit/wpenv" check --path "$(git rev-parse --show-toplevel)" --changed --only cs,compat,stan,js

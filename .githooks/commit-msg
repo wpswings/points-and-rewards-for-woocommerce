@@ -1,0 +1,8 @@
+#!/bin/sh
+# Commits are authored by the developer, never credited to Claude/Anthropic. The plugin's
+# .claude/settings.json already turns Claude Code's attribution off; this catches the rest.
+# Same patterns as has_ai_attribution in wp-dev-env/lib/git.sh.
+if awk '!/^#/ && (tolower($0) ~ /^co-authored-by:.*(claude|anthropic)/ || tolower($0) ~ /generated with \[?claude code/) { f = 1 } END { exit !f }' "$1"; then
+	echo "commit-msg: remove the Claude/Anthropic attribution line; commits are authored by you." >&2
+	exit 1
+fi

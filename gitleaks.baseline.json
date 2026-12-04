@@ -1,0 +1,22 @@
+[
+ {
+  "RuleID": "hubspot-api-key",
+  "Description": "Found a HubSpot API Token, posing a risk to CRM data integrity and unauthorized marketing operations.",
+  "StartLine": 50,
+  "EndLine": 50,
+  "StartColumn": 9,
+  "EndColumn": 64,
+  "Match": "HUBSPOT_FORM_ID = 'REDACTED'",
+  "Secret": "REDACTED",
+  "File": "/plugin/includes/class-points-rewards-for-woocommerce-talk-to-expert-form.php",
+  "SymlinkFile": "",
+  "Commit": "",
+  "Entropy": 3.8638263,
+  "Author": "",
+  "Email": "",
+  "Date": "",
+  "Message": "",
+  "Tags": [],
+  "Fingerprint": "/plugin/includes/class-points-rewards-for-woocommerce-talk-to-expert-form.php:hubspot-api-key:50"
+ }
+]
