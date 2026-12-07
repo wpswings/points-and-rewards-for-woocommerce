@@ -131,7 +131,8 @@
                                     unblock($('.woocommerce-cart-form'));
                                     unblock($('.woocommerce-cart-form'));
 
-                                    if ( jQuery('#wps_wpr_button_to_add_points_section').length === 0 ) {
+                                    // The block cart has no .woocommerce-cart-form, so only scroll when it exists.
+                                    if ( jQuery('#wps_wpr_button_to_add_points_section').length === 0 && jQuery('.woocommerce-cart-form').length ) {
                                         if (!wps_wpr.checkout_page) {
                                             $('html, body').animate({
                                                     scrollTop: jQuery(".woocommerce-cart-form").offset().top
@@ -275,8 +276,9 @@
             ); // Paypal Issue Change End //
             /*Removing Custom Points on Cart Subtotal handling via Ajax*/
             /*This is code for the loader*/
+            // Skip when there is nothing to block or blockUI is not loaded (e.g. the block cart).
             var block = function($node) {
-                if (!is_blocked($node)) {
+                if ($node.length && $.fn.block && !is_blocked($node)) {
                     $node.addClass('processing').block({
                         message: null,
                         overlayCSS: {
@@ -290,7 +292,10 @@
                 return $node.is('.processing') || $node.parents('.processing').length;
             };
             var unblock = function($node) {
-                $node.removeClass('processing').unblock();
+                $node.removeClass('processing');
+                if ($.fn.unblock) {
+                    $node.unblock();
+                }
             };
             /*Add confirmation in the myaccount page*/
             $(document).on(
