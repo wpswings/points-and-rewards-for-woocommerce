@@ -426,6 +426,11 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 			return;
 		}
 
+		// "Restrict Rewards Points": no points on an order where the customer redeemed points.
+		if ( function_exists( 'wps_wpr_is_order_points_restricted' ) && wps_wpr_is_order_points_restricted( $order ) ) {
+			return;
+		}
+
 		$incentive = get_user_meta( $user_id, 'wps_wpr_ac_incentive', true );
 		if ( empty( $incentive ) || ! is_array( $incentive ) ) {
 			return;

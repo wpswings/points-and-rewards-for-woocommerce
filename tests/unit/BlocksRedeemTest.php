@@ -270,6 +270,36 @@ class BlocksRedeemTest extends TestCase {
 		$this->assertEquals( 5.0, (float) WC()->cart->get_discount_total() );
 	}
 
+	public function test_restrict_message_only_while_points_applied_and_enabled() {
+		$backup = get_option( 'wps_wpr_other_settings', null );
+		update_option(
+			'wps_wpr_other_settings',
+			array(
+				'wps_wpr_restrict_rewards_points'   => 1,
+				'wps_wpr_show_message_on_cart_page' => 1,
+				'wps_wpr_restricted_cart_page_msg'  => 'No points on this order',
+			)
+		);
+		try {
+			$this->assertSame( '', $this->redeem->wps_wpr_cart_data()['restrict_msg'], 'Nothing applied yet.' );
+
+			$this->assertSame( '', $this->run_update( array( 'action' => 'apply', 'points' => '500' ) ) );
+			WC()->cart->calculate_totals();
+			$this->assertSame( 'No points on this order', $this->redeem->wps_wpr_cart_data()['restrict_msg'] );
+
+			$settings = get_option( 'wps_wpr_other_settings' );
+			$settings['wps_wpr_show_message_on_cart_page'] = 0;
+			update_option( 'wps_wpr_other_settings', $settings );
+			$this->assertSame( '', $this->redeem->wps_wpr_cart_data()['restrict_msg'], 'Message setting off.' );
+		} finally {
+			if ( null === $backup ) {
+				delete_option( 'wps_wpr_other_settings' );
+			} else {
+				update_option( 'wps_wpr_other_settings', $backup );
+			}
+		}
+	}
+
 	public function test_apply_more_than_balance_is_rejected() {
 		$message = $this->run_update( array( 'action' => 'apply', 'points' => '1501' ) );
 		$this->assertStringContainsString( 'valid points', $message );

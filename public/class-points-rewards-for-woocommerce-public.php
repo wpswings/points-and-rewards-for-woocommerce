@@ -4765,34 +4765,7 @@ class Points_Rewards_For_WooCommerce_Public {
 	 */
 	public function wps_wpr_restrict_user_rewards_points_callback( $order_id ) {
 
-		$validate = true;
-		if ( $this->wps_wpr_is_restrict_rewrds_points_settings_enable() ) {
-			if ( isset( $order_id ) && ! empty( $order_id ) ) {
-				$order = wc_get_order( $order_id );
-
-				if ( isset( $order ) && ! empty( $order ) ) {
-					$order_data = $order->get_data();
-
-					if ( ! empty( $order_data['coupon_lines'] ) ) {
-						foreach ( $order_data['coupon_lines'] as $coupon ) {
-
-							$coupon_data = $coupon->get_data();
-							if ( ! empty( $coupon_data ) ) {
-
-								$coupon_name   = $coupon_data['code'];
-								$cart_discount = esc_html__( 'Cart Discount', 'points-and-rewards-for-woocommerce' );
-
-								if ( strtolower( $cart_discount ) == strtolower( $coupon_name ) ) {
-
-									$validate = false;
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		return $validate;
+		return ! ( ! empty( $order_id ) && wps_wpr_is_order_points_restricted( $order_id ) );
 	}
 
 	/** +++++ Gamification Features */

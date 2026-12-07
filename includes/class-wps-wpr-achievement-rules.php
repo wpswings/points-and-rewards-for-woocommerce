@@ -462,6 +462,11 @@ class WPS_WPR_Achievement_Rules {
 			return;
 		}
 
+		// "Restrict Rewards Points": no points on an order where the customer redeemed points.
+		if ( function_exists( 'wps_wpr_is_order_points_restricted' ) && wps_wpr_is_order_points_restricted( $order ) ) {
+			return;
+		}
+
 		foreach ( self::wps_wpr_get_active_rules() as $rule ) {
 			$this->wps_wpr_maybe_award_rule( $rule, $user_id, $order );
 		}

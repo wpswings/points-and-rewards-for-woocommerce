@@ -567,6 +567,34 @@ if ( $activated ) {
 	}
 
 	/**
+	 * Whether "Restrict Rewards Points" (Advance Settings) stops this order from earning points:
+	 * the setting is on and the customer redeemed points on the order (the "Cart Discount" coupon).
+	 *
+	 * @param int|WC_Order $order Order or order ID.
+	 * @return bool
+	 */
+	function wps_wpr_is_order_points_restricted( $order ) {
+
+		$wps_wpr_other_settings = get_option( 'wps_wpr_other_settings', array() );
+		if ( ! is_array( $wps_wpr_other_settings ) || empty( $wps_wpr_other_settings['wps_wpr_restrict_rewards_points'] ) || 1 != $wps_wpr_other_settings['wps_wpr_restrict_rewards_points'] ) {
+			return false;
+		}
+
+		$order = is_a( $order, 'WC_Order' ) ? $order : wc_get_order( $order );
+		if ( ! $order || ! is_a( $order, 'WC_Order' ) ) {
+			return false;
+		}
+
+		$cart_discount = strtolower( esc_html__( 'Cart Discount', 'points-and-rewards-for-woocommerce' ) );
+		foreach ( $order->get_coupon_codes() as $code ) {
+			if ( strtolower( (string) $code ) === $cart_discount ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Order status (without the "wc-" prefix) at which order points are awarded.
 	 * Defaults to "completed". The Pro plugin sets this from its settings; sites can also use the
 	 * `wps_wpr_points_award_order_status` filter, e.g. to award on a custom status such as "scans-delivered".

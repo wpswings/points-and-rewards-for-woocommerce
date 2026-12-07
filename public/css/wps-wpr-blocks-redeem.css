@@ -48,6 +48,11 @@
 	flex: 1 1 auto;
 }
 
+.wps-wpr-block-redeem__restrict {
+	color: #cc1818;
+	margin: 8px 0 0;
+}
+
 .wps-wpr-block-redeem__error {
 	color: #cc1818;
 	margin: 8px 0 0;
