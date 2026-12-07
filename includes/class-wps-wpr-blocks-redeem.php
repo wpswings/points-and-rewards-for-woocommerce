@@ -149,6 +149,7 @@ class WPS_WPR_Blocks_Redeem {
 			'points_rate'      => $int + array( 'description' => __( 'Points side of the redemption conversion rate.', 'points-and-rewards-for-woocommerce' ) ),
 			'price_rate'       => $int + array( 'description' => __( 'Currency side of the redemption conversion rate.', 'points-and-rewards-for-woocommerce' ) ),
 			'rate_text'        => $str + array( 'description' => __( 'Conversion rate, formatted.', 'points-and-rewards-for-woocommerce' ) ),
+			'restrict_msg'     => $str + array( 'description' => __( 'Message shown while points are applied and the customer will not earn points on this order.', 'points-and-rewards-for-woocommerce' ) ),
 		);
 	}
 
@@ -272,6 +273,7 @@ class WPS_WPR_Blocks_Redeem {
 			'price_rate'       => $price_rate,
 			/* translators: 1: number of points, 2: money amount. */
 			'rate_text'        => sprintf( __( '%1$s points = %2$s', 'points-and-rewards-for-woocommerce' ), number_format_i18n( $points_rate ), $this->wps_wpr_plain_price( $price_rate ) ),
+			'restrict_msg'     => '',
 		);
 
 		if ( ! $user_id ) {
@@ -294,6 +296,12 @@ class WPS_WPR_Blocks_Redeem {
 			}
 			$data['applied_points'] = max( 0, $this->public->wps_wpr_cart_discount_to_points( $coupon_amount ) );
 			$data['applied_amount'] = $this->wps_wpr_plain_price( $applied_amount );
+
+			// "Restrict Rewards Points" message: the customer will not earn points on this order.
+			if ( $data['applied_points'] > 0 && $this->public->wps_wpr_is_rewards_restrict_message_settings_enable() ) {
+				$other_settings       = get_option( 'wps_wpr_other_settings', array() );
+				$data['restrict_msg'] = ! empty( $other_settings['wps_wpr_restricted_cart_page_msg'] ) ? wp_strip_all_tags( $other_settings['wps_wpr_restricted_cart_page_msg'] ) : __( 'You will not get any Reward Points', 'points-and-rewards-for-woocommerce' );
+			}
 		}
 
 		return $data;

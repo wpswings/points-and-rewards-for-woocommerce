@@ -41,7 +41,7 @@ class BirthdayFirstOrderPointsTest extends TestCase {
 	private $feature;
 
 	protected function setUp(): void {
-		foreach ( array( 'wps_wpr_settings_gallery', 'wps_wpr_notificatin_array' ) as $option ) {
+		foreach ( array( 'wps_wpr_settings_gallery', 'wps_wpr_notificatin_array', 'wps_wpr_other_settings' ) as $option ) {
 			$this->backup[ $option ] = get_option( $option, null );
 		}
 
@@ -317,6 +317,30 @@ class BirthdayFirstOrderPointsTest extends TestCase {
 		$settings['wps_wpr_general_setting_enablee'] = 1;
 		update_option( 'wps_wpr_settings_gallery', $settings );
 		$this->assertSame( 0, $this->feature->wps_wpr_award_first_order_points( $order->get_id(), 'processing', 'completed' ), 'Older Pro handles it.' );
+	}
+
+	public function test_no_first_order_points_when_points_redeemed_and_restriction_on() {
+		$user_id = $this->make_user();
+		$order   = $this->make_order( $user_id );
+		$coupon  = new WC_Order_Item_Coupon();
+		$coupon->set_code( strtolower( __( 'Cart Discount', 'points-and-rewards-for-woocommerce' ) ) );
+		$coupon->set_discount( 9 );
+		$order->add_item( $coupon );
+		$this->save_without_status_hooks( $order );
+
+		update_option( 'wps_wpr_other_settings', array( 'wps_wpr_restrict_rewards_points' => 1 ) );
+		$this->assertTrue( wps_wpr_is_order_points_restricted( $order->get_id() ) );
+		$this->assertSame( 0, $this->feature->wps_wpr_award_first_order_points( $order->get_id(), 'processing', 'completed' ), 'Points redeemed on the order.' );
+		$this->assertSame( 0, (int) get_user_meta( $user_id, 'wps_wpr_points', true ) );
+
+		// Without a points redemption the restriction does not apply.
+		$plain = $this->make_order( $user_id );
+		$this->assertFalse( wps_wpr_is_order_points_restricted( $plain ) );
+
+		// Setting off: the same order earns.
+		update_option( 'wps_wpr_other_settings', array( 'wps_wpr_restrict_rewards_points' => 0 ) );
+		$this->assertFalse( wps_wpr_is_order_points_restricted( $order->get_id() ) );
+		$this->assertSame( 25, $this->feature->wps_wpr_award_first_order_points( $order->get_id(), 'processing', 'completed' ) );
 	}
 
 	public function test_birthday_validation() {

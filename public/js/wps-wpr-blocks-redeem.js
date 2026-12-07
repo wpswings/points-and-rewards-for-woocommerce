@@ -141,6 +141,11 @@
 					}, labels.remove )
 				)
 			);
+			if ( data.restrict_msg ) {
+				children.push(
+					el( 'p', { className: 'wps-wpr-block-redeem__restrict', key: 'restrict' }, data.restrict_msg )
+				);
+			}
 		} else if ( data.min_points > 0 && data.available < data.min_points ) {
 			children.push(
 				el( 'p', { className: 'wps-wpr-block-redeem__text wps-wpr-block-redeem__need', key: 'need' },

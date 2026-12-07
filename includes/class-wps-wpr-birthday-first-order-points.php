@@ -481,6 +481,11 @@ class WPS_WPR_Birthday_First_Order_Points {
 			return 0;
 		}
 
+		// "Restrict Rewards Points": no points on an order where the customer redeemed points.
+		if ( function_exists( 'wps_wpr_is_order_points_restricted' ) && wps_wpr_is_order_points_restricted( $order ) ) {
+			return 0;
+		}
+
 		// Once per customer (same meta Pro used).
 		if ( ! self::wps_wpr_is_first_order( $order, $user_id ) ) {
 			return 0;
