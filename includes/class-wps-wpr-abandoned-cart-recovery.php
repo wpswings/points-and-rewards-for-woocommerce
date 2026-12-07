@@ -28,6 +28,11 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 	const CRON_HOOK = 'wps_wpr_abandoned_cart_check';
 
 	/**
+	 * Cron recurrence used for the abandoned cart check.
+	 */
+	const CRON_INTERVAL = 'wps_wpr_fifteen_minutes';
+
+	/**
 	 * Settings option name.
 	 */
 	const OPTION = 'wps_wpr_abandoned_cart_settings';
@@ -51,6 +56,10 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 	 * Register hooks owned by this class.
 	 */
 	public function __construct() {
+		add_filter( 'cron_schedules', array( __CLASS__, 'wps_wpr_add_cron_interval' ) ); // phpcs:ignore WordPress.WP.CronInterval.ChangeDetected
+		// Show the pending offer on the block Cart and Checkout too (the classic hooks do not run there).
+		add_filter( 'render_block_woocommerce/cart', array( $this, 'wps_wpr_prepend_incentive_notice' ) );
+		add_filter( 'render_block_woocommerce/checkout', array( $this, 'wps_wpr_prepend_incentive_notice' ) );
 		// Take the bonus back when the recovered order is cancelled or refunded.
 		add_action( 'woocommerce_order_status_changed', array( $this, 'wps_wpr_reverse_recovery_points' ), 25, 3 );
 		// Give a reversed bonus back when the order reaches the award status again.
@@ -122,14 +131,40 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 	 * @return void
 	 */
 	public static function wps_wpr_sync_cron_schedule() {
-		$next_run = wp_next_scheduled( self::CRON_HOOK );
+		// The settings page can call this before the constructor registered the interval.
+		if ( ! has_filter( 'cron_schedules', array( __CLASS__, 'wps_wpr_add_cron_interval' ) ) ) {
+			add_filter( 'cron_schedules', array( __CLASS__, 'wps_wpr_add_cron_interval' ) ); // phpcs:ignore WordPress.WP.CronInterval.ChangeDetected
+		}
+
+		$event = wp_get_scheduled_event( self::CRON_HOOK );
 		if ( self::wps_wpr_is_enabled() ) {
-			if ( ! $next_run ) {
-				wp_schedule_event( time() + HOUR_IN_SECONDS, 'hourly', self::CRON_HOOK );
+			// Earlier versions checked hourly, starting an hour after the feature was enabled.
+			if ( $event && self::CRON_INTERVAL !== $event->schedule ) {
+				wp_clear_scheduled_hook( self::CRON_HOOK );
+				$event = false;
 			}
-		} elseif ( $next_run ) {
+			if ( ! $event ) {
+				wp_schedule_event( time(), self::CRON_INTERVAL, self::CRON_HOOK );
+			}
+		} elseif ( $event ) {
 			wp_clear_scheduled_hook( self::CRON_HOOK );
 		}
+	}
+
+	/**
+	 * Add the 15-minute cron interval used to check for abandoned carts.
+	 *
+	 * @param  array $schedules cron schedules.
+	 * @return array
+	 */
+	public static function wps_wpr_add_cron_interval( $schedules ) {
+		if ( ! isset( $schedules[ self::CRON_INTERVAL ] ) ) {
+			$schedules[ self::CRON_INTERVAL ] = array(
+				'interval' => 15 * MINUTE_IN_SECONDS,
+				'display'  => __( 'Every 15 minutes', 'points-and-rewards-for-woocommerce' ),
+			);
+		}
+		return $schedules;
 	}
 
 	/**
@@ -239,6 +274,12 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 		}
 		$user_id = absint( $order->get_user_id() );
 		if ( $user_id ) {
+			// Block checkout reuses a draft order created when the checkout page was opened, which can be
+			// before the offer was sent, so remember when the order was really placed.
+			if ( ! $order->get_meta( 'wps_wpr_ac_placed_at' ) && ! empty( $this->wps_wpr_get_active_incentive( $user_id ) ) ) {
+				$order->update_meta_data( 'wps_wpr_ac_placed_at', time() );
+				$order->save();
+			}
 			$this->wps_wpr_clear_tracking( $user_id );
 		}
 	}
@@ -382,22 +423,48 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 	 * @return void
 	 */
 	public function wps_wpr_show_incentive_notice() {
+		$message = $this->wps_wpr_get_incentive_notice_message();
+		if ( '' !== $message ) {
+			wc_print_notice( $message, 'notice' );
+		}
+	}
+
+	/**
+	 * The pending offer text for the current customer ('' when there is none).
+	 *
+	 * @return string
+	 */
+	public function wps_wpr_get_incentive_notice_message() {
 		if ( ! self::wps_wpr_is_enabled() || ! is_user_logged_in() ) {
-			return;
+			return '';
 		}
 		$incentive = $this->wps_wpr_get_active_incentive( get_current_user_id() );
 		if ( empty( $incentive ) ) {
-			return;
+			return '';
 		}
-		wc_print_notice(
-			sprintf(
-				/* translators: 1: bonus points, 2: expiry date */
-				esc_html__( 'Complete your order before %2$s to earn %1$s bonus points!', 'points-and-rewards-for-woocommerce' ),
-				absint( $incentive['points'] ),
-				esc_html( date_i18n( get_option( 'date_format' ), $incentive['expires'] ) )
-			),
-			'notice'
+		return sprintf(
+			/* translators: 1: bonus points, 2: expiry date */
+			esc_html__( 'Complete your order before %2$s to earn %1$s bonus points!', 'points-and-rewards-for-woocommerce' ),
+			absint( $incentive['points'] ),
+			esc_html( date_i18n( get_option( 'date_format' ), $incentive['expires'] ) )
 		);
+	}
+
+	/**
+	 * Put the pending offer above the block Cart / Checkout.
+	 *
+	 * @param  string $block_content rendered block.
+	 * @return string
+	 */
+	public function wps_wpr_prepend_incentive_notice( $block_content ) {
+		if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+			return $block_content;
+		}
+		$message = $this->wps_wpr_get_incentive_notice_message();
+		if ( '' === $message ) {
+			return $block_content;
+		}
+		return '<div class="woocommerce wps-wpr-ac-incentive-notice">' . wc_print_notice( $message, 'notice', array(), true ) . '</div>' . $block_content;
 	}
 
 	/**
@@ -437,7 +504,10 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 		}
 
 		// The order must be placed after the offer was sent and before it expired.
-		$order_created = $order->get_date_created() ? $order->get_date_created()->getTimestamp() : 0;
+		$order_created = absint( $order->get_meta( 'wps_wpr_ac_placed_at' ) );
+		if ( ! $order_created ) {
+			$order_created = $order->get_date_created() ? $order->get_date_created()->getTimestamp() : 0;
+		}
 		if ( $order_created < (int) $incentive['sent'] || $order_created > (int) $incentive['expires'] ) {
 			return;
 		}
