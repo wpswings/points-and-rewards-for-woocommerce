@@ -7,7 +7,8 @@
  * Before it runs, the spec backs up (into the option wps_wpr_em_e2e_backup, so a
  * crashed run is restored by the next one) and then changes what it needs: the
  * points program on, per-currency earning at 2 points per 1 currency unit,
- * WooCommerce "Coming soon" mode off and the Earn Messages settings cleared. It
+ * WooCommerce "Coming soon" mode off, guest checkout on and the Earn Messages
+ * settings cleared. It
  * creates a simple product "WPS EM E2E Simple" at 25 (50 points) and a variable
  * product "WPS EM E2E Variable" with sizes S at 10 and L at 30 (20 - 60 points).
  * Afterwards it restores the options and deletes the products and the guest carts
@@ -68,7 +69,7 @@ echo 'clean';`;
 
 const PHP_SETUP = `
 $backup = array();
-foreach ( array( 'wps_wpr_settings_gallery', 'wps_wpr_coupons_gallery', 'wps_wpr_earn_message_settings', 'woocommerce_coming_soon' ) as $name ) {
+foreach ( array( 'wps_wpr_settings_gallery', 'wps_wpr_coupons_gallery', 'wps_wpr_earn_message_settings', 'woocommerce_coming_soon', 'woocommerce_enable_guest_checkout' ) as $name ) {
 	$backup[ $name ] = get_option( $name, '__none__' );
 }
 add_option( 'wps_wpr_em_e2e_backup', $backup, '', 'no' );
@@ -84,6 +85,7 @@ $coupons['wps_wpr_coupon_conversion_price']  = 2;
 $coupons['wps_wpr_coupon_conversion_points'] = 1;
 update_option( 'wps_wpr_coupons_gallery', $coupons );
 update_option( 'woocommerce_coming_soon', 'no' );
+update_option( 'woocommerce_enable_guest_checkout', 'yes' );
 delete_option( 'wps_wpr_earn_message_settings' );
 
 $ids    = array();
@@ -210,6 +212,35 @@ test.describe.serial( 'Earn-points messages', () => {
 
 		await page.locator( '.wc-block-components-quantity-selector__button--plus' ).first().click();
 		await expect.poll( async () => parseInt( ( await notice.locator( '.wps_wpr_earn_message_points' ).innerText() ).replace( /\D/g, '' ), 10 ) ).toBe( before + 50 );
+		await context.close();
+	} );
+
+	test( 'block checkout still loads and can be submitted with the cart message on', async ( { browser, baseURL } ) => {
+		// GitHub issue #310: the notice took the Checkout block's data-block-name, so the
+		// block never hydrated and stayed on its loading skeleton.
+		const hasBlockCheckout = php( "echo has_block( 'woocommerce/checkout', get_post( wc_get_page_id( 'checkout' ) ) ) ? 'yes' : 'no';" );
+		test.skip( 'yes' !== hasBlockCheckout, 'The store Checkout page does not use the Checkout block.' );
+
+		const context = await browser.newContext( { baseURL, storageState: { cookies: [], origins: [] } } );
+		const page = await context.newPage();
+		const errors = [];
+		page.on( 'pageerror', ( error ) => errors.push( error.message ) );
+		await page.goto( '/product/wps-em-e2e-simple/' );
+		await page.locator( 'form.cart button[name="add-to-cart"], form.cart .single_add_to_cart_button' ).first().click();
+		await page.waitForLoadState( 'domcontentloaded' );
+
+		await page.goto( '/checkout/' );
+		const notice = page.locator( '.wps_wpr_earn_message_cart_block' );
+		await expect( notice ).toBeVisible();
+		await expect( notice ).toHaveText( /Points you will earn: \d+ points/ );
+		await expect( notice ).not.toHaveAttribute( 'data-block-name', /.*/ );
+		await expect( page.locator( '.wp-block-woocommerce-checkout[data-block-name="woocommerce/checkout"]' ) ).toHaveCount( 1 );
+
+		// Hydrated: the skeleton is gone and the form and Place Order button are there.
+		await expect( page.locator( '.wp-block-woocommerce-checkout' ) ).not.toHaveClass( /is-loading/, { timeout: 20000 } );
+		await expect( page.locator( '#email, .wc-block-components-address-form' ).first() ).toBeVisible();
+		await expect( page.locator( '.wc-block-components-checkout-place-order-button' ) ).toBeVisible();
+		expect( errors ).toEqual( [] );
 		await context.close();
 	} );
 } );
