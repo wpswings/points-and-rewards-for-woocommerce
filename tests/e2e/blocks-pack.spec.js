@@ -16,11 +16,28 @@ const BLOCKS = [
 ];
 
 /**
+ * Pages that already close the "Choose a pattern" modal on their own.
+ *
+ * @type {WeakSet<import('@playwright/test').Page>}
+ */
+const pagesWithPatternHandler = new WeakSet();
+
+/**
  * Open the block editor for a new page and wait until it is ready.
  *
  * @param {import('@playwright/test').Page} page
  */
 async function openEditor( page ) {
+	// The "Choose a pattern" modal for a new page opens once the patterns have
+	// loaded, which on a slow site is after the check below, and covers the
+	// editor. Playwright closes it whenever it shows up before an action.
+	if ( ! pagesWithPatternHandler.has( page ) ) {
+		pagesWithPatternHandler.add( page );
+		const patternModal = page.getByRole( 'dialog', { name: 'Choose a pattern' } );
+		await page.addLocatorHandler( patternModal, async () => {
+			await patternModal.getByRole( 'button', { name: 'Close' } ).click();
+		} );
+	}
 	await page.goto( '/wp-admin/post-new.php?post_type=page' );
 	await page.waitForFunction( () => window.wp && window.wp.data && window.wp.blocks && window.wp.data.select( 'core/editor' ) );
 	// Dismiss the welcome guide / starter patterns modal if one opens.

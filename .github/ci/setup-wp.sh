@@ -74,7 +74,10 @@ if [ -n "${WPR_WP_CLI_PHAR:-}" ] && [ -f "$WPR_WP_CLI_PHAR" ]; then
 else
 	curl -fsSL -o "$BIN/wp-cli.phar" https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
 fi
-printf '#!/usr/bin/env bash\nexec php -d memory_limit=1G "%s" --path="%s" "$@"\n' "$BIN/wp-cli.phar" "$WP_DIR" > "$BIN/wp"
+# --context=cli: WP-CLI 3 defaults to an admin context that fires admin_init,
+# where the WooCommerce and Points and Rewards setup wizards redirect and exit,
+# so `wp plugin activate` silently left the plugin inactive.
+printf '#!/usr/bin/env bash\nexec php -d memory_limit=1G "%s" --path="%s" --context=cli "$@"\n' "$BIN/wp-cli.phar" "$WP_DIR" > "$BIN/wp"
 chmod +x "$BIN/wp"
 WP="$BIN/wp"
 
@@ -113,6 +116,7 @@ while IFS= read -r pair; do
 	# Copy without VCS and dependency folders.
 	tar -C "$src" --exclude=.git --exclude=node_modules --exclude=test-results --exclude=playwright-report -cf - . | tar -C "$WP_DIR/wp-content/plugins/$slug" -xf -
 	$WP plugin activate "$slug" --quiet
+	$WP plugin is-active "$slug" || { echo "::error::Plugin $slug did not stay active."; exit 1; }
 done <<< "${WPR_PLUGINS:-}"
 # Treat the WP Swings onboarding popup as done (nothing is sent) so it does not cover the admin pages.
 $WP option update 'wps_wpr_onboarding-data-sent' sent --quiet
