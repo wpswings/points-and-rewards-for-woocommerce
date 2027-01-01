@@ -392,8 +392,27 @@ class EarnMessagesTest extends TestCase {
 		$this->assertSame( 46, WPS_WPR_Earn_Messages::wps_wpr_get_cart_points( $cart, 0 ) );
 	}
 
+	/**
+	 * An instance that treats the test run as a front-end page request: BlocksTest
+	 * defines REST_REQUEST for the rest of the run, and a constant cannot be undefined.
+	 *
+	 * @return WPS_WPR_Earn_Messages
+	 */
+	private function front_end_instance() {
+		return new class() extends WPS_WPR_Earn_Messages {
+			/**
+			 * Never an API request here.
+			 *
+			 * @return bool
+			 */
+			protected function wps_wpr_is_api_request() {
+				return false;
+			}
+		};
+	}
+
 	public function test_block_cart_notice() {
-		$em    = new WPS_WPR_Earn_Messages();
+		$em    = $this->front_end_instance();
 		$block = array( 'blockName' => 'woocommerce/cart' );
 
 		$this->assertSame( '<p>x</p>', $em->wps_wpr_render_cart_block_notice( '<p>x</p>', array( 'blockName' => 'core/paragraph' ) ) );
@@ -420,6 +439,109 @@ class EarnMessagesTest extends TestCase {
 		$this->assertStringContainsString( 'wps_wpr_earn_message_cart_block', $html );
 		$this->assertStringContainsString( 'Points you will earn: <span class="wps_wpr_earn_message_points">30 points</span>', $html );
 		$this->assertStringEndsWith( '<div>cart</div>', $html );
+	}
+
+	/**
+	 * The notice uses the block-specific filters, never the generic render_block one
+	 * (GitHub issue #310: the Checkout block stayed on its loading skeleton).
+	 */
+	public function test_block_notice_hooked_to_block_specific_filters() {
+		$owned = function ( $hook ) {
+			global $wp_filter;
+			if ( empty( $wp_filter[ $hook ] ) ) {
+				return false;
+			}
+			foreach ( $wp_filter[ $hook ]->callbacks as $callbacks ) {
+				foreach ( $callbacks as $callback ) {
+					if ( is_array( $callback['function'] ) && $callback['function'][0] instanceof WPS_WPR_Earn_Messages && 'wps_wpr_render_cart_block_notice' === $callback['function'][1] ) {
+						return true;
+					}
+				}
+			}
+			return false;
+		};
+		$this->assertFalse( $owned( 'render_block' ) );
+		$this->assertTrue( $owned( 'render_block_woocommerce/cart' ) );
+		$this->assertTrue( $owned( 'render_block_woocommerce/checkout' ) );
+	}
+
+	/**
+	 * No notice on AJAX requests (or admin / REST ones).
+	 */
+	public function test_block_notice_skipped_on_ajax_requests() {
+		update_option(
+			WPS_WPR_Earn_Messages::OPTION,
+			array(
+				'wps_wpr_em_enable_cart' => 'yes',
+				'wps_wpr_em_show_guests' => 'yes',
+			)
+		);
+		$this->add_test_filter( 'wp_doing_ajax', '__return_true' );
+		$em = new WPS_WPR_Earn_Messages();
+		$this->assertSame( '<div>cart</div>', $em->wps_wpr_render_cart_block_notice( '<div>cart</div>', array( 'blockName' => 'woocommerce/cart' ) ) );
+	}
+
+	/**
+	 * Run the filters in the order WP_Block::render() does, with WooCommerce's real
+	 * data-attributes filter: data-block-name must stay on the Checkout block root,
+	 * not move to the earn notice, or the Checkout never hydrates (issue #310).
+	 */
+	public function test_checkout_block_root_keeps_data_block_name() {
+		update_option(
+			WPS_WPR_Earn_Messages::OPTION,
+			array(
+				'wps_wpr_em_enable_cart' => 'yes',
+				'wps_wpr_em_show_guests' => 'yes',
+			)
+		);
+		if ( ! WC()->cart ) {
+			wc_load_cart();
+		}
+		WC()->cart->empty_cart();
+		$product = $this->make_simple( 15 );
+		WC()->cart->add_to_cart( $product->get_id(), 1 );
+		WC()->cart->calculate_totals();
+
+		// Swap the running plugin's instance for a front-end one on the same hooks.
+		$em = $this->front_end_instance();
+		foreach ( array( 'render_block_woocommerce/cart', 'render_block_woocommerce/checkout' ) as $hook ) {
+			$this->unhook_plugin_instances( $hook );
+			$this->add_test_filter( $hook, array( $em, 'wps_wpr_render_cart_block_notice' ) );
+		}
+
+		$html = array();
+		foreach ( array( 'woocommerce/checkout' => 'wp-block-woocommerce-checkout', 'woocommerce/cart' => 'wp-block-woocommerce-cart' ) as $name => $class ) {
+			$block   = array(
+				'blockName'    => $name,
+				'attrs'        => array(),
+				'innerBlocks'  => array(),
+				'innerHTML'    => '',
+				'innerContent' => array(),
+			);
+			$content = '<div class="' . $class . ' alignwide wc-block-' . substr( $name, 12 ) . ' is-loading"></div>';
+			$instance = new WP_Block( $block );
+			$content  = apply_filters( 'render_block', $content, $block, $instance );
+			$content  = apply_filters( "render_block_{$name}", $content, $block, $instance );
+
+			$html[ $name ] = $content;
+		}
+		WC()->cart->empty_cart();
+
+		foreach ( $html as $name => $content ) {
+			$this->assertStringContainsString( 'wps_wpr_earn_message_cart_block', $content, $name );
+			$processor = new WP_HTML_Tag_Processor( $content );
+			$found     = false;
+			while ( $processor->next_tag( 'div' ) ) {
+				if ( $processor->has_class( 'wps_wpr_earn_message_cart_block' ) ) {
+					$this->assertNull( $processor->get_attribute( 'data-block-name' ), $name . ': notice must not carry data-block-name' );
+				}
+				if ( $processor->has_class( 'wp-block-' . str_replace( '/', '-', $name ) ) ) {
+					$this->assertSame( $name, $processor->get_attribute( 'data-block-name' ) );
+					$found = true;
+				}
+			}
+			$this->assertTrue( $found, $name . ': block root not found' );
+		}
 	}
 
 	/**

@@ -115,7 +115,10 @@ class WPS_WPR_Earn_Messages {
 		add_filter( 'woocommerce_available_variation', array( $this, 'wps_wpr_add_variation_points' ), 10, 3 );
 		add_action( 'woocommerce_cart_totals_after_order_total', array( $this, 'wps_wpr_render_cart_row' ) );
 		add_action( 'woocommerce_review_order_after_order_total', array( $this, 'wps_wpr_render_cart_row' ) );
-		add_filter( 'render_block', array( $this, 'wps_wpr_render_cart_block_notice' ), 10, 2 );
+		// Block-specific filters run after WooCommerce tags the block root with data-block-name,
+		// so the notice is never mistaken for the block (that left the Checkout block unhydrated).
+		add_filter( 'render_block_woocommerce/cart', array( $this, 'wps_wpr_render_cart_block_notice' ), 10, 2 );
+		add_filter( 'render_block_woocommerce/checkout', array( $this, 'wps_wpr_render_cart_block_notice' ), 10, 2 );
 		add_action( 'wp_ajax_wps_wpr_earn_message_cart_points', array( $this, 'wps_wpr_ajax_cart_points' ) );
 		add_action( 'wp_ajax_nopriv_wps_wpr_earn_message_cart_points', array( $this, 'wps_wpr_ajax_cart_points' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'wps_wpr_enqueue_scripts' ) );
@@ -698,7 +701,20 @@ class WPS_WPR_Earn_Messages {
 	}
 
 	/**
+	 * Whether this is an admin, AJAX or REST request, where the block notice is not added.
+	 *
+	 * @return bool
+	 */
+	protected function wps_wpr_is_api_request() {
+		return is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST );
+	}
+
+	/**
 	 * Notice above the block-based Cart and Checkout. The script keeps it in sync as the cart changes.
+	 *
+	 * Hooked to render_block_woocommerce/cart and render_block_woocommerce/checkout, never the
+	 * generic render_block: WooCommerce adds data-block-name to the first tag of the block html
+	 * there, and if that tag is this notice the Checkout block never hydrates.
 	 *
 	 * @param  string $block_content block html.
 	 * @param  array  $block         block data.
@@ -709,7 +725,7 @@ class WPS_WPR_Earn_Messages {
 			return $block_content;
 		}
 		$context = 'woocommerce/checkout' === $block['blockName'] ? 'checkout' : 'cart';
-		if ( is_admin() || ! $this->wps_wpr_should_show_cart_message( $context ) ) {
+		if ( $this->wps_wpr_is_api_request() || ! $this->wps_wpr_should_show_cart_message( $context ) ) {
 			return $block_content;
 		}
 		$settings = self::wps_wpr_get_settings();
