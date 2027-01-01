@@ -69,14 +69,22 @@ $wps_wpr_ac_email_content        = $wps_wpr_abandoned_cart_settings['wps_wpr_ac_
 					<label for="wps_wpr_ac_abandon_hours" class="wps_wpr_general_label"><?php esc_html_e( 'Consider Cart Abandoned After (Hours)', 'points-and-rewards-for-woocommerce' ); ?></label>
 					<div class="wps_wpr_general_content">
 						<input type="number" min="1" name="wps_wpr_ac_abandon_hours" id="wps_wpr_ac_abandon_hours" value="<?php echo esc_attr( $wps_wpr_ac_abandon_hours ); ?>">
-						<span class="wps_wpr_label_notice"><?php esc_html_e( 'Hours of cart inactivity after which the offer email is sent. Carts are checked hourly.', 'points-and-rewards-for-woocommerce' ); ?></span>
+						<span class="wps_wpr_label_notice"><?php esc_html_e( 'Hours of cart inactivity after which the offer email is sent. Carts are checked every 15 minutes by WP-Cron, which only runs when the site gets visits; use a real server cron on low-traffic sites.', 'points-and-rewards-for-woocommerce' ); ?></span>
 					</div>
 				</article>
 				<article class="wps_wpr_general_row">
 					<label for="wps_wpr_ac_bonus_points" class="wps_wpr_general_label"><?php esc_html_e( 'Bonus Points', 'points-and-rewards-for-woocommerce' ); ?></label>
 					<div class="wps_wpr_general_content">
 						<input type="number" min="1" name="wps_wpr_ac_bonus_points" id="wps_wpr_ac_bonus_points" value="<?php echo esc_attr( $wps_wpr_ac_bonus_points ); ?>">
-						<span class="wps_wpr_label_notice"><?php esc_html_e( 'Points awarded when the customer completes the order within the offer validity.', 'points-and-rewards-for-woocommerce' ); ?></span>
+						<span class="wps_wpr_label_notice"><?php
+						$wps_wpr_ac_cooldown_days = absint( apply_filters( 'wps_wpr_abandoned_cart_bonus_cooldown_days', 30 ) );
+						if ( $wps_wpr_ac_cooldown_days > 0 ) {
+							/* translators: %d: number of days. */
+							echo esc_html( sprintf( __( 'Points awarded when the customer completes the order within the offer validity. The order must contain every product from the abandoned cart, and a customer gets this bonus at most once every %d days.', 'points-and-rewards-for-woocommerce' ), $wps_wpr_ac_cooldown_days ) );
+						} else {
+							esc_html_e( 'Points awarded when the customer completes the order within the offer validity. The order must contain every product from the abandoned cart.', 'points-and-rewards-for-woocommerce' );
+						}
+						?></span>
 					</div>
 				</article>
 				<article class="wps_wpr_general_row">

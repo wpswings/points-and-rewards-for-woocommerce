@@ -81,6 +81,44 @@
                 }
             );
 
+            /**
+             * Show an Apply Points validation error next to the box the customer used.
+             *
+             * Checkout boxes (.custom_point_checkout) keep the message above themselves and the
+             * classic cart keeps it above .woocommerce-cart-form, as before. A box outside both,
+             * such as the [WPS_CART_PAGE_SECTION] shortcode on the block cart, where neither
+             * element exists, gets the message above itself. Only scroll to an element on the page.
+             *
+             * @param {jQuery} $button clicked Apply Points button.
+             * @param {string} text    message.
+             */
+            var wps_wpr_show_cart_points_error = function($button, text) {
+                var $target = $button.closest('.custom_point_checkout');
+                if (!$target.length) {
+                    $target = $button.closest('.woocommerce-cart-form');
+                }
+                if (!$target.length) {
+                    $target = $button.closest('.wps_wpr_apply_custom_points');
+                }
+                if (!$target.length) {
+                    $target = $('.woocommerce-cart-form, .custom_point_checkout').first();
+                }
+                if (!$target.length) {
+                    $target = $button;
+                }
+                $('.wps_error').remove();
+                $('<ul class="woocommerce-error wps_error" role="alert"><li></li></ul>').find('li').text(text).end().insertBefore($target);
+
+                var offset = $target.offset();
+                if (offset && jQuery('#wps_wpr_button_to_add_points_section').length === 0) {
+                    $('html, body').animate({
+                            scrollTop: offset.top
+                        },
+                        800
+                    );
+                }
+            };
+
             /*Custom Points on Cart Subtotal handling via Ajax*/
             $(document).on(
                 'click',
@@ -91,7 +129,11 @@
                     var order_limit = $(this).data('order-limit');
                     var message = '';
                     var html = '';
-                    var wps_cart_points = $('#wps_cart_points').val().trim();
+                    var $points_input = $(this).closest('.wps_wpr_apply_custom_points').find('#wps_cart_points');
+                    if (!$points_input.length) {
+                        $points_input = $('#wps_cart_points');
+                    }
+                    var wps_cart_points = String($points_input.val() || '').trim();
 
                     $("#wps_wpr_cart_points_notice").html("");
                     $("wps_wpr_cart_points_success").html("");
@@ -131,7 +173,8 @@
                                     unblock($('.woocommerce-cart-form'));
                                     unblock($('.woocommerce-cart-form'));
 
-                                    if ( jQuery('#wps_wpr_button_to_add_points_section').length === 0 ) {
+                                    // The block cart has no .woocommerce-cart-form, so only scroll when it exists.
+                                    if ( jQuery('#wps_wpr_button_to_add_points_section').length === 0 && jQuery('.woocommerce-cart-form').length ) {
                                         if (!wps_wpr.checkout_page) {
                                             $('html, body').animate({
                                                     scrollTop: jQuery(".woocommerce-cart-form").offset().top
@@ -170,63 +213,12 @@
                                 }
                             });
                         } else if (order_limit !== 'undefined' && order_limit !== '' && order_limit !== null && order_limit > 0) {
-                            if ($(".woocommerce-cart-form").offset()) {
-                                $(".wps_error").remove();
-                                if ( jQuery('#wps_wpr_button_to_add_points_section').length === 0 ) {
-                                    if (!wps_wpr.checkout_page) {
-                                        $('html, body').animate({
-                                                scrollTop: $(".woocommerce-cart-form").offset().top
-                                            },
-                                            800
-                                        );
-                                    }
-                                }
-                                var assing_message = '<ul class="woocommerce-error wps_error" role="alert"><li>' + wps_wpr.above_order_limit + '</li></ul>';
-                                $(assing_message).insertBefore($('.woocommerce-cart-form'));
-                            } else {
-                                $(".wps_error").remove();
-                                if ( jQuery('#wps_wpr_button_to_add_points_section').length === 0 ) {
-                                    if (wps_wpr.checkout_page) {
-                                        $('html, body').animate({
-                                                scrollTop: $(".custom_point_checkout").offset().top
-                                            },
-                                            800
-                                        );
-                                    }
-                                }
-                                var assing_message = '<ul class="woocommerce-error wps_error" role="alert"><li>' + wps_wpr.above_order_limit + '</li></ul>';
-                                $(assing_message).insertBefore($('.custom_point_checkout'));
-                            }
-
+                            wps_wpr_show_cart_points_error($(this), wps_wpr.above_order_limit);
                         } else {
-                            if ($(".woocommerce-cart-form").offset()) {
-                                $(".wps_error").remove();
-                                if ( jQuery('#wps_wpr_button_to_add_points_section').length === 0 ) {
-                                    if (!wps_wpr.checkout_page) {
-                                        $('html, body').animate({
-                                                scrollTop: $(".woocommerce-cart-form").offset().top
-                                            },
-                                            800
-                                        );
-                                    }
-                                }
-                                var assing_message = '<ul class="woocommerce-error wps_error" role="alert"><li>' + wps_wpr.not_suffient + '</li></ul>';
-                                $(assing_message).insertBefore($('.woocommerce-cart-form'));
-                            } else {
-                                $(".wps_error").remove();
-                                if ( jQuery('#wps_wpr_button_to_add_points_section').length === 0 ) {
-                                    if (!wps_wpr.checkout_page) {
-                                        $('html, body').animate({
-                                                scrollTop: $(".custom_point_checkout").offset().top
-                                            },
-                                            800
-                                        );
-                                    }
-                                }
-                                var assing_message = '<ul class="woocommerce-error wps_error" role="alert"><li>' + wps_wpr.not_suffient + '</li></ul>';
-                                $(assing_message).insertBefore($('.custom_point_checkout'));
-                            }
+                            wps_wpr_show_cart_points_error($(this), wps_wpr.not_suffient);
                         }
+                    } else {
+                        wps_wpr_show_cart_points_error($(this), wps_wpr.not_allowed);
                     }
                 }
             );
@@ -275,8 +267,9 @@
             ); // Paypal Issue Change End //
             /*Removing Custom Points on Cart Subtotal handling via Ajax*/
             /*This is code for the loader*/
+            // Skip when there is nothing to block or blockUI is not loaded (e.g. the block cart).
             var block = function($node) {
-                if (!is_blocked($node)) {
+                if ($node.length && $.fn.block && !is_blocked($node)) {
                     $node.addClass('processing').block({
                         message: null,
                         overlayCSS: {
@@ -290,7 +283,10 @@
                 return $node.is('.processing') || $node.parents('.processing').length;
             };
             var unblock = function($node) {
-                $node.removeClass('processing').unblock();
+                $node.removeClass('processing');
+                if ($.fn.unblock) {
+                    $node.unblock();
+                }
             };
             /*Add confirmation in the myaccount page*/
             $(document).on(

@@ -28,6 +28,11 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 	const CRON_HOOK = 'wps_wpr_abandoned_cart_check';
 
 	/**
+	 * Cron recurrence used for the abandoned cart check.
+	 */
+	const CRON_INTERVAL = 'wps_wpr_fifteen_minutes';
+
+	/**
 	 * Settings option name.
 	 */
 	const OPTION = 'wps_wpr_abandoned_cart_settings';
@@ -51,8 +56,14 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 	 * Register hooks owned by this class.
 	 */
 	public function __construct() {
+		add_filter( 'cron_schedules', array( __CLASS__, 'wps_wpr_add_cron_interval' ) ); // phpcs:ignore WordPress.WP.CronInterval.ChangeDetected
+		// Show the pending offer on the block Cart and Checkout too (the classic hooks do not run there).
+		add_filter( 'render_block_woocommerce/cart', array( $this, 'wps_wpr_prepend_incentive_notice' ) );
+		add_filter( 'render_block_woocommerce/checkout', array( $this, 'wps_wpr_prepend_incentive_notice' ) );
 		// Take the bonus back when the recovered order is cancelled or refunded.
 		add_action( 'woocommerce_order_status_changed', array( $this, 'wps_wpr_reverse_recovery_points' ), 25, 3 );
+		// Give a reversed bonus back when the order reaches the award status again.
+		add_action( 'woocommerce_order_status_changed', array( $this, 'wps_wpr_restore_recovery_points' ), 20, 3 );
 	}
 
 	/**
@@ -120,14 +131,40 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 	 * @return void
 	 */
 	public static function wps_wpr_sync_cron_schedule() {
-		$next_run = wp_next_scheduled( self::CRON_HOOK );
+		// The settings page can call this before the constructor registered the interval.
+		if ( ! has_filter( 'cron_schedules', array( __CLASS__, 'wps_wpr_add_cron_interval' ) ) ) {
+			add_filter( 'cron_schedules', array( __CLASS__, 'wps_wpr_add_cron_interval' ) ); // phpcs:ignore WordPress.WP.CronInterval.ChangeDetected
+		}
+
+		$event = wp_get_scheduled_event( self::CRON_HOOK );
 		if ( self::wps_wpr_is_enabled() ) {
-			if ( ! $next_run ) {
-				wp_schedule_event( time() + HOUR_IN_SECONDS, 'hourly', self::CRON_HOOK );
+			// Earlier versions checked hourly, starting an hour after the feature was enabled.
+			if ( $event && self::CRON_INTERVAL !== $event->schedule ) {
+				wp_clear_scheduled_hook( self::CRON_HOOK );
+				$event = false;
 			}
-		} elseif ( $next_run ) {
+			if ( ! $event ) {
+				wp_schedule_event( time(), self::CRON_INTERVAL, self::CRON_HOOK );
+			}
+		} elseif ( $event ) {
 			wp_clear_scheduled_hook( self::CRON_HOOK );
 		}
+	}
+
+	/**
+	 * Add the 15-minute cron interval used to check for abandoned carts.
+	 *
+	 * @param  array $schedules cron schedules.
+	 * @return array
+	 */
+	public static function wps_wpr_add_cron_interval( $schedules ) {
+		if ( ! isset( $schedules[ self::CRON_INTERVAL ] ) ) {
+			$schedules[ self::CRON_INTERVAL ] = array(
+				'interval' => 15 * MINUTE_IN_SECONDS,
+				'display'  => __( 'Every 15 minutes', 'points-and-rewards-for-woocommerce' ),
+			);
+		}
+		return $schedules;
 	}
 
 	/**
@@ -237,6 +274,12 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 		}
 		$user_id = absint( $order->get_user_id() );
 		if ( $user_id ) {
+			// Block checkout reuses a draft order created when the checkout page was opened, which can be
+			// before the offer was sent, so remember when the order was really placed.
+			if ( ! $order->get_meta( 'wps_wpr_ac_placed_at' ) && ! empty( $this->wps_wpr_get_active_incentive( $user_id ) ) ) {
+				$order->update_meta_data( 'wps_wpr_ac_placed_at', time() );
+				$order->save();
+			}
 			$this->wps_wpr_clear_tracking( $user_id );
 		}
 	}
@@ -380,22 +423,48 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 	 * @return void
 	 */
 	public function wps_wpr_show_incentive_notice() {
+		$message = $this->wps_wpr_get_incentive_notice_message();
+		if ( '' !== $message ) {
+			wc_print_notice( $message, 'notice' );
+		}
+	}
+
+	/**
+	 * The pending offer text for the current customer ('' when there is none).
+	 *
+	 * @return string
+	 */
+	public function wps_wpr_get_incentive_notice_message() {
 		if ( ! self::wps_wpr_is_enabled() || ! is_user_logged_in() ) {
-			return;
+			return '';
 		}
 		$incentive = $this->wps_wpr_get_active_incentive( get_current_user_id() );
 		if ( empty( $incentive ) ) {
-			return;
+			return '';
 		}
-		wc_print_notice(
-			sprintf(
-				/* translators: 1: bonus points, 2: expiry date */
-				esc_html__( 'Complete your order before %2$s to earn %1$s bonus points!', 'points-and-rewards-for-woocommerce' ),
-				absint( $incentive['points'] ),
-				esc_html( date_i18n( get_option( 'date_format' ), $incentive['expires'] ) )
-			),
-			'notice'
+		return sprintf(
+			/* translators: 1: bonus points, 2: expiry date */
+			esc_html__( 'Complete your order before %2$s to earn %1$s bonus points!', 'points-and-rewards-for-woocommerce' ),
+			absint( $incentive['points'] ),
+			esc_html( date_i18n( get_option( 'date_format' ), $incentive['expires'] ) )
 		);
+	}
+
+	/**
+	 * Put the pending offer above the block Cart / Checkout.
+	 *
+	 * @param  string $block_content rendered block.
+	 * @return string
+	 */
+	public function wps_wpr_prepend_incentive_notice( $block_content ) {
+		if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+			return $block_content;
+		}
+		$message = $this->wps_wpr_get_incentive_notice_message();
+		if ( '' === $message ) {
+			return $block_content;
+		}
+		return '<div class="woocommerce wps-wpr-ac-incentive-notice">' . wc_print_notice( $message, 'notice', array(), true ) . '</div>' . $block_content;
 	}
 
 	/**
@@ -424,13 +493,21 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 			return;
 		}
 
+		// "Restrict Rewards Points": no points on an order where the customer redeemed points.
+		if ( function_exists( 'wps_wpr_is_order_points_restricted' ) && wps_wpr_is_order_points_restricted( $order ) ) {
+			return;
+		}
+
 		$incentive = get_user_meta( $user_id, 'wps_wpr_ac_incentive', true );
 		if ( empty( $incentive ) || ! is_array( $incentive ) ) {
 			return;
 		}
 
 		// The order must be placed after the offer was sent and before it expired.
-		$order_created = $order->get_date_created() ? $order->get_date_created()->getTimestamp() : 0;
+		$order_created = absint( $order->get_meta( 'wps_wpr_ac_placed_at' ) );
+		if ( ! $order_created ) {
+			$order_created = $order->get_date_created() ? $order->get_date_created()->getTimestamp() : 0;
+		}
 		if ( $order_created < (int) $incentive['sent'] || $order_created > (int) $incentive['expires'] ) {
 			return;
 		}
@@ -516,7 +593,7 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 	 * @return void
 	 */
 	public function wps_wpr_reverse_recovery_points( $order_id, $old_status, $new_status ) {
-		if ( $old_status === $new_status || ! in_array( $new_status, array( 'cancelled', 'refunded' ), true ) ) {
+		if ( $old_status === $new_status || ! wps_wpr_is_points_reversal_status( $new_status ) ) {
 			return;
 		}
 
@@ -543,8 +620,8 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 		$order->update_meta_data( 'wps_wpr_ac_points_reversed', $deducted );
 		$order->save();
 		$order->add_order_note(
-			/* translators: %s: deducted points */
-			sprintf( esc_html__( '%s abandoned cart recovery bonus points deducted because the order was cancelled or refunded.', 'points-and-rewards-for-woocommerce' ), $deducted )
+			/* translators: 1: deducted points, 2: order status */
+			sprintf( esc_html__( '%1$s abandoned cart recovery bonus points deducted because the order is %2$s.', 'points-and-rewards-for-woocommerce' ), $deducted, wc_get_order_status_name( $new_status ) )
 		);
 
 		$points_log = get_user_meta( $user_id, 'points_details', true );
@@ -559,6 +636,55 @@ class WPS_WPR_Abandoned_Cart_Recovery {
 		do_action( 'wps_wpr_update_points_log', $user_id );
 
 		do_action( 'wps_wpr_abandoned_cart_points_reversed', $user_id, $deducted, $order_id );
+	}
+
+	/**
+	 * Give a reversed recovery bonus back when its order reaches the award status again
+	 * (e.g. processing -> failed -> processing).
+	 *
+	 * The bonus is not awarded afresh (the offer was used up when it was first awarded); the points
+	 * that were taken back are returned. `wps_wpr_ac_points_reversed` is the marker: the reversal only
+	 * runs while it is empty and this only runs while it is set, so bouncing the status never
+	 * awards or deducts twice.
+	 *
+	 * @param  int    $order_id   order id.
+	 * @param  string $old_status old status.
+	 * @param  string $new_status new status.
+	 * @return void
+	 */
+	public function wps_wpr_restore_recovery_points( $order_id, $old_status, $new_status ) {
+		list( $old_status, $new_status ) = wps_wpr_map_award_order_statuses( $order_id, $old_status, $new_status );
+		$award_statuses = apply_filters( 'wps_wpr_abandoned_cart_award_statuses', array( 'completed' ) );
+		if ( $old_status === $new_status || ! in_array( $new_status, $award_statuses, true ) ) {
+			return;
+		}
+
+		$order = wc_get_order( $order_id );
+		if ( ! $order || absint( $order->get_meta( 'wps_wpr_ac_points_awarded' ) ) <= 0 || '' === (string) $order->get_meta( 'wps_wpr_ac_points_reversed' ) ) {
+			return;
+		}
+
+		$user_id = absint( $order->get_user_id() );
+		if ( ! $user_id ) {
+			return;
+		}
+
+		$restore = absint( $order->get_meta( 'wps_wpr_ac_points_reversed' ) );
+		$order->delete_meta_data( 'wps_wpr_ac_points_reversed' );
+		$order->save();
+		if ( $restore <= 0 ) {
+			return;
+		}
+
+		$updated_points = absint( get_user_meta( $user_id, 'wps_wpr_points', true ) ) + $restore;
+		update_user_meta( $user_id, 'wps_wpr_points', $updated_points );
+		$order->add_order_note(
+			/* translators: 1: points, 2: order status */
+			sprintf( esc_html__( '%1$s abandoned cart recovery bonus points given back because the order is %2$s again.', 'points-and-rewards-for-woocommerce' ), $restore, wc_get_order_status_name( $order->get_status() ) )
+		);
+		$this->wps_wpr_create_recovery_points_log( $user_id, $restore, $order_id );
+
+		do_action( 'wps_wpr_abandoned_cart_points_restored', $user_id, $restore, $order_id );
 	}
 
 	/**

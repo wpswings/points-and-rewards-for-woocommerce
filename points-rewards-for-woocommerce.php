@@ -14,7 +14,7 @@
  * @wordpress-plugin
  * Plugin Name:       Points and Rewards for WooCommerce
  * Description:       <code><strong>Points and Rewards for WooCommerce</strong></code> plugin allow merchants to reward their loyal customers with referral rewards points on store activities. <a href="https://wpswings.com/woocommerce-plugins/?utm_source=wpswings-shop-page&utm_medium=par-org-backend&utm_campaign=more-plugin" target="_blank"> Elevate your e-commerce store by exploring more on <strong> WP Swings </strong></a>
- * Version:           2.10.5
+ * Version:           2.10.6
  * Author:            WP Swings
  * Author URI:        https://wpswings.com/?utm_source=wpswings-par-official&utm_medium=par-org-backend&utm_campaign=official
  * Plugin URI:        https://wordpress.org/plugins/points-and-rewards-for-woocommerce/
@@ -23,9 +23,9 @@
  * Requires Plugins: woocommerce
  *
  * WP Requires at least : 6.7.0
- * WP Tested up to      : 7.1
+ * WP Tested up to      : 7.2
  * WC requires at least : 6.5.0
- * WC tested up to      : 11.3.0
+ * WC tested up to      : 11.4.2
  * Requires PHP         : 7.4
  *
  * License:           GNU General Public License v3.0
@@ -80,10 +80,12 @@ if ( $activated ) {
 	 */
 	function define_rewardeem_woocommerce_points_rewards_constants() {
 
-		rewardeem_woocommerce_points_rewards_constants( 'REWARDEEM_WOOCOMMERCE_POINTS_REWARDS_VERSION', '2.10.5' );
+		rewardeem_woocommerce_points_rewards_constants( 'REWARDEEM_WOOCOMMERCE_POINTS_REWARDS_VERSION', '2.10.6' );
 		rewardeem_woocommerce_points_rewards_constants( 'WPS_RWPR_DIR_PATH', plugin_dir_path( __FILE__ ) );
 		rewardeem_woocommerce_points_rewards_constants( 'WPS_RWPR_DIR_URL', plugin_dir_url( __FILE__ ) );
 		rewardeem_woocommerce_points_rewards_constants( 'WPS_RWPR_HOME_URL', admin_url() );
+		// The free plugin owns the award / reversal order status settings (Pro defers to it).
+		rewardeem_woocommerce_points_rewards_constants( 'WPS_WPR_FREE_ORDER_STATUS_SETTINGS', true );
 	}
 
 	/**
@@ -383,6 +385,33 @@ if ( $activated ) {
 	 */
 	function wps_wpr_clear_abandoned_cart_cron() {
 		wp_clear_scheduled_hook( 'wps_wpr_abandoned_cart_check' );
+		wp_clear_scheduled_hook( 'wps_wpr_birthday_points_check' );
+	}
+
+	/**
+	 * Whether the free plugin handles birthday points and first-order points.
+	 *
+	 * These rules moved from Pro to free. An older Pro version (one that does not
+	 * define WPS_WPR_PRO_DEFERS_BIRTHDAY_FIRST_ORDER) still runs its own copy, so
+	 * free stays idle while it is active and points are never awarded twice.
+	 *
+	 * @return bool
+	 */
+	function wps_wpr_free_handles_birthday_first_order() {
+		$handles = ! wps_wpr_is_active() || defined( 'WPS_WPR_PRO_DEFERS_BIRTHDAY_FIRST_ORDER' );
+		return (bool) apply_filters( 'wps_wpr_free_handles_birthday_first_order', $handles );
+	}
+	register_deactivation_hook( __FILE__, 'wps_wpr_clear_points_expiry_cron' );
+
+	/**
+	 * Clear the free plugin's points expiry cron on deactivation.
+	 *
+	 * Only the free plugin's own hook is cleared; Pro's expiry cron is left alone.
+	 *
+	 * @return void
+	 */
+	function wps_wpr_clear_points_expiry_cron() {
+		wp_clear_scheduled_hook( 'wps_wpr_free_points_expiry_cron' );
 	}
 	/**
 	 * This function is used to create points tab.
@@ -538,6 +567,34 @@ if ( $activated ) {
 	}
 
 	/**
+	 * Whether "Restrict Rewards Points" (Advance Settings) stops this order from earning points:
+	 * the setting is on and the customer redeemed points on the order (the "Cart Discount" coupon).
+	 *
+	 * @param int|WC_Order $order Order or order ID.
+	 * @return bool
+	 */
+	function wps_wpr_is_order_points_restricted( $order ) {
+
+		$wps_wpr_other_settings = get_option( 'wps_wpr_other_settings', array() );
+		if ( ! is_array( $wps_wpr_other_settings ) || empty( $wps_wpr_other_settings['wps_wpr_restrict_rewards_points'] ) || 1 != $wps_wpr_other_settings['wps_wpr_restrict_rewards_points'] ) {
+			return false;
+		}
+
+		$order = is_a( $order, 'WC_Order' ) ? $order : wc_get_order( $order );
+		if ( ! $order || ! is_a( $order, 'WC_Order' ) ) {
+			return false;
+		}
+
+		$cart_discount = strtolower( esc_html__( 'Cart Discount', 'points-and-rewards-for-woocommerce' ) );
+		foreach ( $order->get_coupon_codes() as $code ) {
+			if ( strtolower( (string) $code ) === $cart_discount ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Order status (without the "wc-" prefix) at which order points are awarded.
 	 * Defaults to "completed". The Pro plugin sets this from its settings; sites can also use the
 	 * `wps_wpr_points_award_order_status` filter, e.g. to award on a custom status such as "scans-delivered".
@@ -552,6 +609,51 @@ if ( $activated ) {
 			$status = 'completed';
 		}
 		return $status;
+	}
+
+	/**
+	 * Order statuses (without the "wc-" prefix) at which awarded order points are taken back.
+	 *
+	 * "cancelled" and "refunded" are always included. Admins can add more statuses (e.g. "failed" or a
+	 * custom "returned" status) from the General settings; sites can also use the
+	 * `wps_wpr_points_reversal_order_statuses` filter. The award status, "completed", "processing",
+	 * "pending" and "checkout-draft" can never be reversal statuses.
+	 *
+	 * @return array
+	 */
+	function wps_wpr_get_points_reversal_statuses() {
+		$settings = get_option( 'wps_wpr_settings_gallery', array() );
+		$extra    = ( is_array( $settings ) && ! empty( $settings['wps_wpr_points_reversal_order_statuses'] ) && is_array( $settings['wps_wpr_points_reversal_order_statuses'] ) ) ? $settings['wps_wpr_points_reversal_order_statuses'] : array();
+		$statuses = (array) apply_filters( 'wps_wpr_points_reversal_order_statuses', array_merge( array( 'cancelled', 'refunded' ), $extra ) );
+
+		$blocked = array( 'completed', 'processing', 'pending', 'checkout-draft', wps_wpr_get_points_award_status() );
+		$clean   = array( 'cancelled', 'refunded' );
+		foreach ( $statuses as $status ) {
+			$status = sanitize_key( preg_replace( '/^wc-/', '', (string) $status ) );
+			if ( '' !== $status && ! in_array( $status, $blocked, true ) && ! in_array( $status, $clean, true ) ) {
+				$clean[] = $status;
+			}
+		}
+		return $clean;
+	}
+
+	/**
+	 * Reversal statuses added on top of "cancelled" and "refunded".
+	 *
+	 * @return array
+	 */
+	function wps_wpr_get_extra_points_reversal_statuses() {
+		return array_values( array_diff( wps_wpr_get_points_reversal_statuses(), array( 'cancelled', 'refunded' ) ) );
+	}
+
+	/**
+	 * Whether awarded order points are taken back when an order enters this status.
+	 *
+	 * @param string $status order status, with or without the "wc-" prefix.
+	 * @return bool
+	 */
+	function wps_wpr_is_points_reversal_status( $status ) {
+		return in_array( preg_replace( '/^wc-/', '', (string) $status ), wps_wpr_get_points_reversal_statuses(), true );
 	}
 
 	/**
@@ -576,6 +678,35 @@ if ( $activated ) {
 		}
 
 		$trigger = wps_wpr_get_points_award_status();
+
+		// Admin-configured extra reversal status (e.g. "failed" or a custom "returned"): report it as
+		// "cancelled" (and the old status as "completed") once points were earned, so every existing
+		// cancel handler takes the points back.
+		$extra_reversal = wps_wpr_get_extra_points_reversal_statuses();
+		if ( ! empty( $extra_reversal ) && in_array( $new_status, $extra_reversal, true ) ) {
+			$key = $order_id . '|' . $new_status;
+			if ( ! isset( $decisions[ $key ] ) ) {
+				$order  = wc_get_order( $order_id );
+				$earned = $order && (
+					$order->get_meta( '_wps_wpr_award_status_reached' )
+					|| $order->get_meta( '_wps_par_points_awarded' )
+					|| 'set' === $order->get_meta( $order_id . '#item_conversion_id' )
+					|| ( 'completed' === $trigger && $order->get_date_completed() )
+				);
+				$earned = $earned || ( null !== $old_status && in_array( $old_status, array( 'completed', $trigger ), true ) );
+				if ( $order && $order->get_meta( '_wps_wpr_award_status_reached' ) ) {
+					$order->delete_meta_data( '_wps_wpr_award_status_reached' );
+					$order->save_meta_data();
+				}
+				$decisions[ $key ] = array(
+					'already' => (bool) $earned,
+					'new'     => $earned ? 'cancelled' : $new_status,
+				);
+			}
+			$decision = $decisions[ $key ];
+			return array( $decision['already'] ? 'completed' : $old_status, $decision['new'] );
+		}
+
 		if ( 'completed' === $trigger ) {
 			return array( $old_status, $new_status );
 		}
@@ -599,7 +730,7 @@ if ( $activated ) {
 					$order->update_meta_data( '_wps_wpr_award_status_reached', $trigger );
 					$order->save_meta_data();
 				}
-			} elseif ( $order && in_array( $new_status, array( 'cancelled', 'refunded', 'failed' ), true ) ) {
+			} elseif ( $order && ( 'failed' === $new_status || wps_wpr_is_points_reversal_status( $new_status ) ) ) {
 				$order->delete_meta_data( '_wps_wpr_award_status_reached' );
 				$order->save_meta_data();
 			}
@@ -611,7 +742,7 @@ if ( $activated ) {
 
 		$decision   = $decisions[ $key ];
 		$mapped_old = $old_status;
-		if ( $decision['already'] && null !== $old_status && ! in_array( $old_status, array( 'pending', 'failed', 'cancelled', 'refunded', 'on-hold', 'checkout-draft' ), true ) ) {
+		if ( $decision['already'] && null !== $old_status && ! in_array( $old_status, array( 'pending', 'failed', 'cancelled', 'refunded', 'on-hold', 'checkout-draft' ), true ) && ! wps_wpr_is_points_reversal_status( $old_status ) ) {
 			// Points already belong to this order: treat any post-award status as "completed" for revocation logic.
 			$mapped_old = 'completed';
 		}

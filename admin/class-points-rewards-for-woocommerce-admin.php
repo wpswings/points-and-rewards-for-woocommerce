@@ -1914,10 +1914,9 @@ class Points_Rewards_For_WooCommerce_Admin {
 		$wps_wpr_enable_payment_rewards_settings = ! empty( $wps_wpr_other_settings['wps_wpr_enable_payment_rewards_settings'] ) ? $wps_wpr_other_settings['wps_wpr_enable_payment_rewards_settings'] : 0;
 		$wps_wpr_choose_payment_method           = ! empty( $wps_wpr_other_settings['wps_wpr_choose_payment_method'] ) ? $wps_wpr_other_settings['wps_wpr_choose_payment_method'] : '';
 		$wps_wpr_payment_method_rewards_points   = ! empty( $wps_wpr_other_settings['wps_wpr_payment_method_rewards_points'] ) ? $wps_wpr_other_settings['wps_wpr_payment_method_rewards_points'] : 0;
-		$wps_wpr_restrict_rewards_points         = ! empty( $wps_wpr_other_settings['wps_wpr_restrict_rewards_points'] ) ? $wps_wpr_other_settings['wps_wpr_restrict_rewards_points'] : '';
 
-		// if restriction not to earn settings is enable than return from here.
-		if ( 1 == $wps_wpr_restrict_rewards_points ) {
+		// "Restrict Rewards Points": no points on an order where the customer redeemed points.
+		if ( wps_wpr_is_order_points_restricted( $order_id ) ) {
 
 			return false;
 		}

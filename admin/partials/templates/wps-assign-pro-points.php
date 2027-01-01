@@ -31,11 +31,12 @@ if ( isset( $_POST['wps_wpr_select_all_products'] ) && isset( $_POST['wps-wpr-no
 		if ( isset( $_POST['wps_wpr_global_product_enable'] ) && ! empty( $_POST['wps_wpr_global_product_enable'] ) ) {
 			if ( isset( $_POST['wps_wpr_pro_points_to_all'] ) && ! empty( $_POST['wps_wpr_pro_points_to_all'] ) ) {
 
-				$wps_wpr_assing_product_points                                            = array();
-				$wps_wpr_pro_points_to_all                                                = sanitize_text_field( wp_unslash( $_POST['wps_wpr_pro_points_to_all'] ) );
-				$wps_wpr_assing_product_points['wps_wpr_global_product_enable']           = 1;
-				$wps_wpr_assing_product_points['wps_wpr_pro_points_to_all']               = $wps_wpr_pro_points_to_all;
-				$wps_wpr_assing_product_points['wps_wpr_show_assign_points_on_shop_page'] = ! empty( $_POST['wps_wpr_show_assign_points_on_shop_page'] ) ? '1' : 0;
+				$wps_wpr_assing_product_points                                              = array();
+				$wps_wpr_pro_points_to_all                                                  = sanitize_text_field( wp_unslash( $_POST['wps_wpr_pro_points_to_all'] ) );
+				$wps_wpr_assing_product_points['wps_wpr_global_product_enable']             = 1;
+				$wps_wpr_assing_product_points['wps_wpr_pro_points_to_all']                 = $wps_wpr_pro_points_to_all;
+				$wps_wpr_assing_product_points['wps_wpr_show_assign_points_on_shop_page']   = ! empty( $_POST['wps_wpr_show_assign_points_on_shop_page'] ) ? '1' : 0;
+				$wps_wpr_assing_product_points['wps_wpr_overwrite_existing_product_points'] = $wps_wpr_overwrite_points ? 1 : 0;
 
 				if ( is_array( $wps_wpr_assing_product_points ) && ! empty( $wps_wpr_assing_product_points ) ) {
 					update_option( 'wps_wpr_assign_products_points', $wps_wpr_assing_product_points );
@@ -109,9 +110,10 @@ if ( isset( $_POST['wps_wpr_select_all_products'] ) && isset( $_POST['wps-wpr-no
 			}
 		} elseif ( ! empty( $wps_wpr_prev_assign_points['wps_wpr_global_product_enable'] ) ) {
 			// Only clear product points when global points were enabled before (i.e. the admin is turning it off), never on a plain save.
-			$wps_wpr_assing_product_points['wps_wpr_global_product_enable']           = 0;
-			$wps_wpr_assing_product_points['wps_wpr_pro_points_to_all']               = '';
-			$wps_wpr_assing_product_points['wps_wpr_show_assign_points_on_shop_page'] = ! empty( $_POST['wps_wpr_show_assign_points_on_shop_page'] ) ? '1' : 0;
+			$wps_wpr_assing_product_points['wps_wpr_global_product_enable']             = 0;
+			$wps_wpr_assing_product_points['wps_wpr_pro_points_to_all']                 = '';
+			$wps_wpr_assing_product_points['wps_wpr_show_assign_points_on_shop_page']   = ! empty( $_POST['wps_wpr_show_assign_points_on_shop_page'] ) ? '1' : 0;
+			$wps_wpr_assing_product_points['wps_wpr_overwrite_existing_product_points'] = $wps_wpr_overwrite_points ? 1 : 0;
 			if ( is_array( $wps_wpr_assing_product_points ) && ! empty( $wps_wpr_assing_product_points ) ) {
 
 				update_option( 'wps_wpr_assign_products_points', $wps_wpr_assing_product_points );
@@ -160,8 +162,9 @@ if ( isset( $_POST['wps_wpr_select_all_products'] ) && isset( $_POST['wps-wpr-no
 			</div>
 			<?php
 		} else {
-			$wps_wpr_prev_assign_points['wps_wpr_global_product_enable']           = 0;
-			$wps_wpr_prev_assign_points['wps_wpr_show_assign_points_on_shop_page'] = ! empty( $_POST['wps_wpr_show_assign_points_on_shop_page'] ) ? '1' : 0;
+			$wps_wpr_prev_assign_points['wps_wpr_global_product_enable']             = 0;
+			$wps_wpr_prev_assign_points['wps_wpr_show_assign_points_on_shop_page']   = ! empty( $_POST['wps_wpr_show_assign_points_on_shop_page'] ) ? '1' : 0;
+			$wps_wpr_prev_assign_points['wps_wpr_overwrite_existing_product_points'] = $wps_wpr_overwrite_points ? 1 : 0;
 			update_option( 'wps_wpr_assign_products_points', $wps_wpr_prev_assign_points );
 			$settings_obj->wps_wpr_settings_saved();
 		}
