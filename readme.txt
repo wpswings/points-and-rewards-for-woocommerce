@@ -3,9 +3,9 @@ Contributors: wpswings
 Donate link: https://wpswings.com/
 Tags: points and rewards, loyalty, referral points, reward points, gamification
 Requires at least: 6.7.0
-Tested up to: 7.1
+Tested up to: 7.2
 WC requires at least: 6.5.0
-WC tested up to: 11.3.0
+WC tested up to: 11.4.2
 Stable tag: 2.10.6
 Requires PHP: 7.4
 License: GPLv3 or later
@@ -43,16 +43,37 @@ If you’re a store owner, whether you want to boost repeat sales, improve conve
 
 == KEY FEATURES OF POINTS AND REWARDS FOR WOOCOMMERCE ==
 
-**1) Abandoned Cart**
+**1) WooCommerce Rewards Points on Birthdays & First Order**
+With a few simple settings, merchants can set up an automated WooCommerce rewards system that awards points on special occasions, such as birthdays and first orders. This makes customers feel appreciated, enhances their shopping experience, and strengthens customer relationships by encouraging repeat purchases.
+
+**2) Point Expiration**
+Utilize the points expiration settings of the WooCommerce reward points plugin to set an expiration period for the WooCommerce points and rewards earned by loyal customers. Merchants can also incorporate a shortcode to display the current user's points expiration date, keeping customers informed about their available rewards.
+
+**3) Order-Based Points Management**
+Manage when customers earn and lose loyalty points with Order Status Settings. Choose the order status at which loyalty points should be awarded, such as Completed, to ensure customers receive points at the appropriate stage of their purchase. You can also enable point deductions for specific order statuses, including Cancelled, Refunded, On Hold, and Failed. This helps maintain accurate point balances by automatically adjusting customers' earned points based on changes in their order status.
+
+**4) Achievements**
+Reward customers with bonus points when they reach specific shopping milestones or meet predefined goals. With the WooCommerce loyalty achievements feature, merchants can create targeted reward rules based on order count, spending, customer roles, billing country, membership level, and other conditions. Set a goal, define the bonus points customers receive, and choose how frequently the reward can be earned. Encourage repeat purchases and motivate customers to reach new milestones with personalized loyalty rewards.
+
+**5) WooCommerce Floating Loyalty Widget**
+Make your loyalty program easy to access with a WooCommerce floating loyalty widget. The Floating Widget displays a customizable button that opens a compact rewards panel or a full-fledged launcher where customers can check their points balance and membership level, earn and redeem rewards, view activity, and access referral links. Customize its position, colors, button label, visibility, and launcher tabs. You can also control which pages display the widget and whether it appears on mobile, making it easier for customers to engage with your rewards program throughout their shopping journey.
+
+**6) Reward Catalog**
+The WooCommerce reward catalog plugin helps you create a dedicated reward catalog where customers can redeem accumulated points for exciting rewards, including discounts, free products, and free shipping. Add custom rewards, set required points for redemption, and configure rules such as minimum cart subtotal, coupon expiry, and redemption limits per customer. Each redemption generates a unique, single-use coupon linked to the customer's account email, making reward redemption personalized and easy to manage. Merchants can also activate or deactivate rewards as needed, giving them complete control over their loyalty offerings.
+
+**7) WooCommerce At-Risk Customer Detection**
+The WooCommerce At-Risk Customer Detection feature helps store admins identify customers who may be at risk of churning based on their loyalty activity and behavior. It uses an automated churn-detection scoring system to flag inactive or disengaged customers and trigger retention campaigns that encourage them to return to the store.
+
+**8) Abandoned Cart**
 Recover abandoned carts with rewarding bonus points. Merchants can send automated emails to logged-in customers who leave items in their carts without completing a purchase. Offer bonus points to encourage customers to complete their orders within a specified validity period. Customize the email content, set a minimum cart value, and define cart inactivity time to manage recovery offers.
 
-**2) AI Assistant**
+**9) AI Assistant**
 Get AI-powered guidance and configure the settings of your loyalty program easily. Merchants can ask questions about our WooCommerce Points and Rewards plugin’s settings; your in-house AI assistant can also propose changes to plugin settings, which store owners can review and apply. Connect your preferred AI provider to get started. 
 
-**3) Membership System For Exclusive Offers**
+**10) Membership System For Exclusive Offers**
 Create an in-house WooCommerce membership system with the WooCommerce Points and Rewards plugin. Store owners can set exclusive discounts and rewards for different membership levels, offer discounts on selected products and categories, and set points conversion rules based on order value for each tier. Customers can access these exclusive benefits by subscribing to a membership plan using their reward points. Start with up to two membership levels in the free version, and upgrade to the premium version whenever you’re ready to introduce more tiers. 
 
-**4) Gamified Loyalty Program**
+**11) Gamified Loyalty Program**
 Are you ready to make your ordinary loyalty program more engaging with our [**WooCommerce gamification plugin**](https://wpswings.com/blog/woocommerce-gamification-marketing/)? Include elements such as spin-the-wheel, referral rewards, quizzes, birthday rewards, and comment-based points, displayed through customizable pop-ups.
 
 Store owners can also highlight earned points and referral counts, add dynamic images, or choose from 5+ ready-made templates for upcoming festivals. You can also select specific pages where pop-ups appear and keep customers informed about their earned points through email notifications.
@@ -61,33 +82,33 @@ Start engaging shoppers with the available gamification features, and explore ad
 
 Note: The features included in the premium version of the Points and Rewards plugin, such as birthday rewards, points on first orders, or multiple quizzes, will only work if you have the pro version installed
 
-**5) Points for Every Purchase**
+**12) Points for Every Purchase**
 Reward your customers for every dollar they spend! With the Points for Every Purchase feature, customers earn points proportional to their spending — for example, 1 point for every $1 spent. This makes every purchase more rewarding, encourages repeat purchases, and helps boost customer loyalty. Points can be redeemed for discounts, free products, or special rewards, turning every transaction into a valuable engagement
 
-**6) Referral Points**
+**13) Referral Points**
 You can offer rewards to the referrer for every unique referral. Customers can also share their referral links with other users via [**social media**](https://wpswings.com/blog/seven-ways-enhance-social-media-loyalty-programs/) platforms such as Pinterest, Facebook, Twitter, email, and WhatsApp. The customer will only earn points and rewards if someone uses their shared referral link.
 
-**7) Notifications Via WhatsApp / SMS/ Email**
+**14) Notifications Via WhatsApp / SMS/ Email**
 Customers will receive notifications Via WhatsApp, text messages, and email about the points they have earned and redeemed on the WooCommerce platform. This helps them to keep track of the overall accumulated points.  
 
-**8) Reward Points For Guest Users** 
+**15) Reward Points For Guest Users** 
 With the Best Rewards plugin for WordPress, merchants can reward guest visitors for their purchases. But there’s a catch here — they can only redeem these points after successfully registering for your WooCommerce store. So, it's a win-win. 
 
-**9) User Level & Badges**
+**16) User Level & Badges**
 Encourage customers to earn WooCommerce loyalty points through various activities by rewarding them with unique user badges. Customize badge positions and level names, set milestone thresholds, and assign points required for customers to reach their desired levels. Start by creating up to two user levels in the free version, and explore unlimited user levels and badge types with the Pro version for greater flexibility.
 
 Want to know more about the working of this feature? Check out the [**User Badges & Level Documentation**](https://docs.wpswings.com/user-badges-and-levels/?utm_source=wpswings-user-badges-doc&utm_medium=par-org-page&utm_campaign=user-badges-documentation)
 
-**10) User Points Report**
+**17) User Points Report**
 With this feature of the Best WooCommerce Rewards plugin, you can get a clear overview of the points customers have earned and redeemed through the Points Table feature. This helps admins track customer activity, understand how points are being earned and spent, and monitor the overall performance of their loyalty program.
 
-**11) Assign Woo Points On Previous Orders**
+**18) Assign Woo Points On Previous Orders**
 With the Points and Rewards system, assign loyalty points to customers for their previous orders. This allows store owners to reward existing customers for past purchases, recognize their existing loyalty, and encourage them to return to the store and redeem their points on future orders.
 
-**12) Flexible Admin Controls & Reward Restrictions**
+**19) Flexible Admin Controls & Reward Restrictions**
 With this feature, prevent customers from earning additional points on products purchased using previously redeemed reward points. For example, if a customer uses 100 reward points to get a discount on a product, the store owner can prevent them from earning new points on that same purchase. This helps merchants control reward costs and avoid giving points on purchases already paid for with rewards.
 
-**13) WooCommerce Rewards Points On Actions**
+**20) WooCommerce Rewards Points On Actions**
 Customers have the opportunity to earn points for rewards through various activities, like:
 
 * Every unique sign-up
@@ -277,7 +298,7 @@ Privacy: https://policy.pinterest.com/en/privacy-policy
 Set up your loyalty program with the [**best rewards plugin for WordPress**](https://wpswings.com/product/points-and-rewards-for-woocommerce-plugin/). Configure earning settings to award points for customer purchases and other eligible actions, and redemption settings to define how customers can convert their points into discounts. [**Install the plugin today**](https://downloads.wordpress.org/plugin/points-and-rewards-for-woocommerce.2.10.4.zip) and start rewarding loyal customers!
 
 =Why are points not added to the user account after placing an order?=
-By default, points are rewarded when the order status is "Completed". You can choose another status, such as "Processing" or a custom status, under General Settings > Order Status Settings > Award Order Points On Status. Points are taken back when the order is cancelled or refunded, and you can add more statuses, such as "Failed", under "Also Deduct Points On Status".
+Points are rewarded on " completed" order status, so make sure the order placed by the user is marked as completed for the points to be successfully added to user account. 
 
 =Is it possible to assign Points Badges to users based on the points they have accumulated?=
 Yes, there is an option to assign point badges to the user based on the points they have accumulated. However, if you would like to add multiple levels, you will need to purchase our [**Points and Rewards for WooCommerce Pro**](https://wpswings.com/product/points-and-rewards-for-woocommerce-plugin/) for this feature.
@@ -307,9 +328,16 @@ Please visit [**WP Swings PAR Knowledge Base**](https://support.wpswings.com/wor
 
 == Changelog ==
 
-= 2.10.6 - Released on 18 Nov 2026 =
-* Security Hardening: Stronger concurrent-request protection for Win Wheel, quiz contest and social share rewards
-* Improvement: Leaner release package with development-only files removed
+= 2.10.6 - Released on 01 Jan 2027 =
+* New: Reward Catalog, achievement rules, and a floating loyalty widget with rewards launcher
+* New: Birthday points, first order points and points expiration are now free
+* New: Gutenberg blocks pack, and points redemption in the Cart and Checkout blocks
+* New: Points import/export, and migration from WPLoyalty, YITH, myCred and WooCommerce Points and Rewards
+* New: Earn points messages, setup wizard templates and campaign ordering
+* New: Settings for points deduction order statuses and earning with or without tax
+* New: WP (7.2) and WC (11.4.2) compatibility
+* Fix: Points restriction, product points overwrite, abandoned cart and block cart issues
+* Security Hardening: Stronger protection for Win Wheel, quiz contest and social share rewards
 
 = 2.10.5 - Released on 17 Nov 2026 =
 * New: AI Assistant in admin to help configure plugin settings
@@ -323,7 +351,7 @@ Please visit [**WP Swings PAR Knowledge Base**](https://support.wpswings.com/wor
 * Enhancement: Improved referrals, CSV import, emails, SMS, multisite and reports
 * Enhancement: Performance and code quality improvements
 * Security Hardening: Stronger server-side validation for redemption, wallet, quiz, Win Wheel, referral and abandoned cart rewards
-* Security Hardening: Stricter permission checks and improved data sanitisation across admin and frontend
+* Security Hardening: Stricter permission checks and improved data sanitisation across admin and frontend.  
 
 = 2.10.4 - Released on 15 September 2026 =
 * Security Fix: Added missing capability check on wps_wpr_assign_claim_points() AJAX endpoint (CVE-PENDING)
@@ -741,16 +769,13 @@ Please visit [**WP Swings PAR Knowledge Base**](https://support.wpswings.com/wor
 
 == Upgrade Notice ==
 
-= 2.10.5 - Released on 17 Nov 2026 =
-* New: AI Assistant in admin to help configure plugin settings
-* New: Abandoned cart recovery with bonus points incentives
-* New: "Award Order Points On Status" setting to choose when customers earn points
-* New: Smart order points handling for cancelled, restored and partially refunded orders
-* New: Redeemed points are automatically returned on failed, cancelled or refunded orders
-* New: Points support for orders created from admin and REST API
-* New: Compatibility with WordPress 7.1 and WooCommerce 11.3.0
-* Enhancement: More accurate point calculation for orders paid with points
-* Enhancement: Improved referrals, CSV import, emails, SMS, multisite and reports
-* Enhancement: Performance and code quality improvements
-* Security Hardening: Stronger server-side validation for redemption, wallet, quiz, Win Wheel, referral and abandoned cart rewards
-* Security Hardening: Stricter permission checks and improved data sanitisation across admin and frontend
+= 2.10.6 - Released on 01 Jan 2027 =
+* New: Reward Catalog, achievement rules, and a floating loyalty widget with rewards launcher
+* New: Birthday points, first order points and points expiration are now free
+* New: Gutenberg blocks pack, and points redemption in the Cart and Checkout blocks
+* New: Points import/export, and migration from WPLoyalty, YITH, myCred and WooCommerce Points and Rewards
+* New: Earn points messages, setup wizard templates and campaign ordering
+* New: Settings for points deduction order statuses and earning with or without tax
+* New: WP (7.2) and WC (11.4.2) compatibility
+* Fix: Points restriction, product points overwrite, abandoned cart and block cart issues
+* Security Hardening: Stronger protection for Win Wheel, quiz contest and social share rewards 
